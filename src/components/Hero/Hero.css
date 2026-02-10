@@ -1,0 +1,54 @@
+.hero {
+    position: relative;
+    min-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+}
+/* Video sits behind everything */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* fill hero without stretching */
+  object-position: center;
+  z-index: 0;
+  transform: translateZ(0); /* helps some GPUs */
+}
+
+/* Overlay for readability (tweak to taste) */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  /* Darken + subtle purple tint */
+  background:
+    radial-gradient(1200px 700px at 30% 25%, rgba(140, 90, 255, 0.22), rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.70), rgba(0,0,0,0.55));
+}
+
+/* Ensure your UI sits above video/overlay */
+.hero-inner,
+.scroll-indicator {
+  position: relative;
+  z-index: 2;
+}
+
+/* Optional: if you had a canvas class before, ensure it's not showing */
+.hero-chart {
+  display: none;
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+  .hero-video-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.82), rgba(0,0,0,0.62));
+  }
+}

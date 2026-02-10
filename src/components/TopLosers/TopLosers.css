@@ -1,0 +1,185 @@
+.tl{
+  padding: 80px 18px 110px;
+}
+
+.tl-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 32px;
+
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20);
+
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+
+  color: rgba(237,235,255,.92);
+}
+
+.tl-inner::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 380px at 18% 8%, rgba(255,255,255,.12), transparent 55%),
+    radial-gradient(720px 340px at 84% 18%, rgba(255,92,122,.10), transparent 60%),
+    radial-gradient(700px 360px at 55% 95%, rgba(177,60,255,.08), transparent 62%);
+  opacity: .9;
+}
+
+.tl-inner > *{ position: relative; z-index: 1; }
+
+.tl-head{ display: grid; gap: 16px; }
+
+.tl-title{
+  font-size: 52px;
+  line-height: 1.02;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: rgba(237,235,255,.96);
+}
+
+.tl-subtitle{
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: rgba(237,235,255,.88);
+}
+
+.tl-chev{ opacity: .35; }
+.tl-chevSmall{ opacity: .35; }
+
+.tl-tabs{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tl-tab{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(237,235,255,.86);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tl-tab:hover{ transform: translateY(-1px); }
+
+.tl-tab.is-active{
+  background: rgba(11,14,27,.75);
+  color: #b6ff2d;
+  border-color: rgba(182,255,45,.25);
+}
+
+.tl-meta{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(237,235,255,.65);
+  font-weight: 800;
+}
+
+.tl-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(237,235,255,.25);
+}
+
+.tl-dot.is-loading{
+  background: #b6ff2d;
+  box-shadow: 0 0 0 6px rgba(182,255,45,.18);
+  animation: tlPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes tlPulse{
+  0%{ transform: scale(.9); opacity: .6; }
+  50%{ transform: scale(1.05); opacity: 1; }
+  100%{ transform: scale(.9); opacity: .6; }
+}
+
+.tl-grid{
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tl-row{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.20);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s ease;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tl-row:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+  background: rgba(0,0,0,.26);
+}
+
+.tl-left{ display:flex; align-items:center; gap: 12px; }
+
+.tl-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.tl-info{ display:flex; flex-direction:column; gap: 4px; }
+
+.tl-name{ font-weight: 900; color: rgba(237,235,255,.92); }
+.tl-ticker{ font-weight: 900; opacity: .65; font-size: 12px; }
+
+.tl-right{ text-align:right; display:flex; flex-direction:column; gap: 6px; }
+
+.tl-price{ font-weight: 900; font-size: 18px; color: rgba(237,235,255,.92); }
+.tl-unit{ margin-left: 6px; font-size: 12px; opacity: .65; font-weight: 900; }
+
+.tl-change{ font-weight: 900; font-size: 18px; }
+
+/* emphasize losers */
+.tl-change.is-down{ color: #FF5C7A; }
+.tl-change.is-up{ color: #2BE38C; opacity: .85; }
+
+.tl-vol{
+  font-weight: 900;
+  font-size: 12px;
+  color: rgba(237,235,255,.65);
+}
+
+@media (max-width: 1080px){
+  .tl-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-title{ font-size: 44px; }
+}
+
+@media (max-width: 560px){
+  .tl-inner{ padding: 22px; }
+  .tl-grid{ grid-template-columns: 1fr; }
+  .tl-title{ font-size: 36px; }
+}

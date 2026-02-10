@@ -1,0 +1,8 @@
+.newsPage{
+  min-height: 100vh;
+  padding-top: 30px; /* adjust if your Nav is fixed */
+}
+
+.newsPage-inner{
+  /* keep consistent spacing with the rest of the site */
+}

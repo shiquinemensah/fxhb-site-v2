@@ -1,0 +1,444 @@
+/* ==========================
+   Market Summary (FXHB)
+   Inspired by your glass kit
+========================== */
+
+:root{
+  --fg: rgba(237,235,255,.92);
+  --muted: rgba(237,235,255,.72);
+
+  --accentA: #4C7DFF;
+  --accentB: #B13CFF;
+  --accentC: #FF4FD8;
+
+  --good: #0a9b56;
+  --bad: #d61e3c;
+}
+
+.ms{
+  padding: 80px 18px 110px;
+}
+
+.ms-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+
+  /* glass */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.04)
+  );
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 32px;
+
+  /* blur glass */
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  /* depth */
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20);
+
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+
+  color: var(--fg);
+}
+
+/* glossy sheen */
+.ms-inner::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+
+  background:
+    radial-gradient(900px 380px at 18% 8%, rgba(255,255,255,.14), transparent 55%),
+    radial-gradient(700px 320px at 82% 18%, rgba(76,125,255,.10), transparent 60%),
+    radial-gradient(700px 360px at 55% 95%, rgba(255,79,216,.08), transparent 62%);
+  opacity: .9;
+}
+
+/* subtle noise */
+.ms-inner::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.10;
+  mix-blend-mode: overlay;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* keep content above overlays */
+.ms-inner > *{
+  position: relative;
+  z-index: 1;
+}
+
+.ms-head{
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.ms-title{
+  font-size: 52px;
+  line-height: 1.02;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: rgba(237,235,255,.96);
+}
+
+.ms-chevron{ opacity: .35; }
+
+.ms-tabs{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ms-tab{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.82);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: .2s ease;
+}
+.ms-tab:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+.ms-tab.is-active{
+  background: linear-gradient(135deg, var(--accentA), var(--accentB));
+  color: white;
+  border-color: transparent;
+}
+
+/* meta */
+.ms-meta{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.ms-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+}
+
+.ms-dot.is-loading{
+  background: #b6ff2d;
+  box-shadow: 0 0 0 6px rgba(182,255,45,.25);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%{ transform: scale(.9); opacity: .6; }
+  50%{ transform: scale(1.05); opacity: 1; }
+  100%{ transform: scale(.9); opacity: .6; }
+}
+
+.ms-live{ opacity: .85; color: white; }
+.ms-time{ font-variant-numeric: tabular-nums; color: white; }
+.ms-updated{ opacity: .7; color: white; }
+
+/* ==========================
+   CARDS
+========================== */
+
+.ms-cards{
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 8 cards = 2 rows */
+  gap: 14px;
+}
+
+.ms-card{
+  position: relative;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.92);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s ease;
+  overflow: hidden;
+}
+
+.ms-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+
+/* selected state */
+.ms-card.is-active{
+  border-color: rgba(76,125,255,.35);
+  box-shadow:
+    0 16px 52px rgba(0,0,0,.22),
+    0 0 0 6px rgba(76,125,255,.10);
+}
+
+/* a tiny glow stripe */
+.ms-card.is-active::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(220px 120px at 18% 18%, rgba(76,125,255,.22), transparent 60%),
+    radial-gradient(220px 120px at 86% 30%, rgba(177,60,255,.18), transparent 60%);
+  opacity: .9;
+}
+
+.ms-cardTop{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  color: #0b0f14;
+}
+
+.ms-flag{
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display:grid;
+  place-items:center;
+  background: rgba(0,0,0,.05);
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.ms-pair{
+  min-width: 0;
+}
+
+.ms-symbol{
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.ms-kind{
+  font-weight: 800;
+  opacity: .55;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Open button (new) */
+.ms-openBtn{
+  margin-left: auto;
+  border: 1px solid rgba(0,0,0,.10);
+  background: rgba(255,255,255,.55);
+  color: rgba(0,0,0,.78);
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.ms-openBtn:hover{
+  background: rgba(255,255,255,.75);
+  transform: translateY(-1px);
+}
+.ms-card.is-active .ms-openBtn{
+  border-color: rgba(76,125,255,.18);
+}
+
+/* bottom row */
+.ms-cardBottom{
+  margin-top: 12px;
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ms-price{
+  font-weight: 900;
+  font-size: 22px;
+  color: #0b0f14;
+}
+
+.ms-unit{
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .6;
+  font-weight: 900;
+}
+
+.ms-change{
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.ms-change.is-up{ color: var(--good); }
+.ms-change.is-down{ color: var(--bad); }
+
+/* ==========================
+   OVERVIEW ROW
+========================== */
+
+.ms-row{
+  margin-top: 24px;
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ms-rowLeft{
+  min-width: 0;
+}
+
+.ms-subhead{
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: rgba(237,235,255,.94);
+}
+
+/* selected meta line (new) */
+.ms-selectedMeta{
+  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: rgba(237,235,255,.85);
+  font-weight: 900;
+}
+
+.ms-selectedSym{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(8px);
+}
+
+.ms-selectedPrice{
+  font-variant-numeric: tabular-nums;
+  opacity: .92;
+}
+
+.ms-selectedDelta{
+  font-variant-numeric: tabular-nums;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+}
+.ms-selectedDelta.is-up{ color: #b6ff2d; border-color: rgba(182,255,45,.25); }
+.ms-selectedDelta.is-down{ color: #ff4d4d; border-color: rgba(255,77,77,.25); }
+
+.ms-rowRight{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ms-liveWrap{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-weight: 900;
+}
+
+.ms-liveSmall{ color: white; opacity: .9; }
+.ms-timeSmall{ color: white; font-variant-numeric: tabular-nums; opacity: .9; }
+
+/* timeframe buttons (new) */
+.ms-tf{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ms-tfBtn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color: rgba(237,235,255,.86);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .18s ease;
+  backdrop-filter: blur(8px);
+}
+.ms-tfBtn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.10);
+}
+.ms-tfBtn.is-active{
+  background: rgba(76,125,255,.18);
+  border-color: rgba(76,125,255,.35);
+  color: rgba(237,235,255,.96);
+}
+
+/* ==========================
+   CHART (glass)
+========================== */
+
+.ms-chart{
+  margin-top: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+  backdrop-filter: blur(12px);
+}
+
+.ms-svg{
+  width: 100%;
+  height: 420px;
+  display:block;
+}
+
+/* subtle TradingView-ish grid */
+.ms-grid line{
+  stroke: rgba(255,255,255,.10);
+  stroke-width: 2;
+  shape-rendering: crispEdges;
+  opacity: .6;
+}
+
+/* optional link utility (if you reuse elsewhere) */
+.ms a{
+  color: rgba(237,235,255,.92);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 1080px){
+  .ms-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-title{ font-size: 44px; }
+}
+
+@media (max-width: 560px){
+  .ms-inner{ padding: 22px; }
+  .ms-title{ font-size: 36px; }
+  .ms-svg{ height: 320px; }
+  .ms-row{ flex-direction: column; align-items: stretch; }
+  .ms-rowRight{ justify-content: flex-start; }
+  .ms-openBtn{ padding: 7px 10px; }
+}

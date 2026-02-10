@@ -1,0 +1,180 @@
+.tg{
+  padding: 80px 18px 110px;
+}
+
+.tg-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 32px;
+
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20);
+
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+
+  color: rgba(237,235,255,.92);
+}
+
+.tg-inner::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 380px at 18% 8%, rgba(255,255,255,.12), transparent 55%),
+    radial-gradient(700px 320px at 82% 18%, rgba(76,125,255,.10), transparent 60%),
+    radial-gradient(700px 360px at 55% 95%, rgba(255,79,216,.08), transparent 62%);
+  opacity: .9;
+}
+
+.tg-inner > *{ position: relative; z-index: 1; }
+
+.tg-head{ display: grid; gap: 16px; }
+
+.tg-title{
+  font-size: 52px;
+  line-height: 1.02;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: rgba(237,235,255,.96);
+}
+
+.tg-subtitle{
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: rgba(237,235,255,.88);
+}
+
+.tg-chev{ opacity: .35; }
+.tg-chevSmall{ opacity: .35; }
+
+.tg-tabs{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tg-tab{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(237,235,255,.86);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tg-tab:hover{ transform: translateY(-1px); }
+
+.tg-tab.is-active{
+  background: rgba(11,14,27,.75);
+  color: #b6ff2d;
+  border-color: rgba(182,255,45,.25);
+}
+
+.tg-meta{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(237,235,255,.65);
+  font-weight: 800;
+}
+
+.tg-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(237,235,255,.25);
+}
+
+.tg-dot.is-loading{
+  background: #b6ff2d;
+  box-shadow: 0 0 0 6px rgba(182,255,45,.18);
+  animation: tgPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes tgPulse{
+  0%{ transform: scale(.9); opacity: .6; }
+  50%{ transform: scale(1.05); opacity: 1; }
+  100%{ transform: scale(.9); opacity: .6; }
+}
+
+.tg-grid{
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tg-row{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.20);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s ease;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tg-row:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+  background: rgba(0,0,0,.26);
+}
+
+.tg-left{ display:flex; align-items:center; gap: 12px; }
+.tg-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.tg-info{ display:flex; flex-direction:column; gap: 4px; }
+.tg-name{ font-weight: 900; color: rgba(237,235,255,.92); }
+.tg-ticker{ font-weight: 900; opacity: .65; font-size: 12px; }
+
+.tg-right{ text-align:right; display:flex; flex-direction:column; gap: 6px; }
+.tg-price{ font-weight: 900; font-size: 18px; color: rgba(237,235,255,.92); }
+.tg-unit{ margin-left: 6px; font-size: 12px; opacity: .65; font-weight: 900; }
+
+.tg-change{ font-weight: 900; font-size: 18px; }
+.tg-change.is-up{ color: #2BE38C; }
+.tg-change.is-down{ color: #FF5C7A; }
+
+.tg-vol{
+  font-weight: 900;
+  font-size: 12px;
+  color: rgba(237,235,255,.65);
+}
+
+@media (max-width: 1080px){
+  .tg-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tg-title{ font-size: 44px; }
+}
+
+@media (max-width: 560px){
+  .tg-inner{ padding: 22px; }
+  .tg-grid{ grid-template-columns: 1fr; }
+  .tg-title{ font-size: 36px; }
+}

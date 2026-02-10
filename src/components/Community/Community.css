@@ -1,0 +1,292 @@
+/* --------------------------
+   COMMUNITY (FXHB STYLE)
+   Matches your JSX classnames:
+   .comm, .comm-inner, .comm-*
+-------------------------- */
+
+.comm{
+  padding: 80px 18px 110px;
+}
+
+.comm-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+
+  /* glass */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.04)
+  );
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 32px;
+
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20);
+
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+
+  color: rgba(237,235,255,.95);
+}
+
+/* aurora sheen */
+.comm-inner::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 380px at 18% 8%, rgba(255,255,255,.14), transparent 55%),
+    radial-gradient(700px 320px at 82% 18%, rgba(76,125,255,.10), transparent 60%),
+    radial-gradient(700px 360px at 55% 95%, rgba(255,79,216,.08), transparent 62%);
+  opacity: .9;
+}
+
+/* subtle noise */
+.comm-inner::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.10;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* keep content above overlays */
+.comm-inner > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------
+   HEADER
+-------------------------- */
+
+.comm-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.comm-titles{
+  display:grid;
+  gap: 14px;
+}
+
+.comm-title{
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  text-shadow: 0 20px 70px rgba(0,0,0,.65);
+}
+
+.comm-chev{
+  opacity: .35;
+  margin-left: 6px;
+}
+
+.comm-subtitle{
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  color: rgba(237,235,255,.92);
+}
+
+.comm-chevSmall{
+  opacity: .35;
+  margin-left: 6px;
+}
+
+/* LIVE pill */
+.comm-livePill{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.22);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  color: rgba(237,235,255,.92);
+  font-weight: 900;
+  white-space: nowrap;
+  height: fit-content;
+}
+
+.comm-liveDot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(182,255,45,.85);
+  box-shadow: 0 0 0 6px rgba(182,255,45,.18);
+}
+
+.comm-liveDot.is-loading{
+  animation: commPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes commPulse{
+  0%{ transform: scale(.9); opacity: .55; }
+  50%{ transform: scale(1.08); opacity: 1; }
+  100%{ transform: scale(.9); opacity: .55; }
+}
+
+.comm-liveText{ opacity: .9; }
+.comm-liveTime{ font-variant-numeric: tabular-nums; opacity: .9; }
+
+/* --------------------------
+   TABS
+-------------------------- */
+
+.comm-tabs{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.comm-tab{
+  appearance:none;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(237,235,255,.92);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.comm-tab:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.12);
+}
+
+.comm-tab.is-active{
+  background: rgba(11,14,27,.92);
+  border-color: rgba(255,255,255,.18);
+  color: #B6FF2D;
+  box-shadow: 0 12px 36px rgba(0,0,0,.35);
+}
+
+/* --------------------------
+   CARDS GRID
+-------------------------- */
+
+.comm-cards{
+  margin-top: 22px;
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* card = white interior like screenshot */
+.comm-card{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid rgba(0,0,0,.10);
+  background: rgba(0,0,0,.20);
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+
+  box-shadow: 0 18px 55px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease;
+
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.comm-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 22px 70px rgba(0,0,0,.22);
+}
+
+/* left icon */
+.comm-badge{
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display:grid;
+  place-items:center;
+  background: rgba(11,14,27,.95);
+  color: rgba(237,235,255,.95);
+  font-weight: 1000;
+  font-size: 20px;
+  letter-spacing: .3px;
+  flex: 0 0 auto;
+}
+
+/* middle block */
+.comm-mid{
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.comm-nameRow{ display:flex; align-items:center; }
+.comm-name{
+  font-weight: 950;
+  font-size: 18px;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comm-priceRow{ margin-top: 8px; }
+.comm-price{
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.comm-unit{
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  opacity: .55;
+}
+
+/* right change */
+.comm-change{
+  font-weight: 950;
+  font-size: 22px;
+  line-height: 1;
+  text-align:right;
+  flex: 0 0 auto;
+  min-width: 92px;
+}
+
+.comm-change.is-up{ color: #0a9b56; }
+.comm-change.is-down{ color: #d61e3c; }
+
+/* --------------------------
+   RESPONSIVE
+-------------------------- */
+
+@media (max-width: 1100px){
+  .comm-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comm-title{ font-size: 46px; }
+  .comm-subtitle{ font-size: 28px; }
+}
+
+@media (max-width: 640px){
+  .comm-inner{ padding: 22px; }
+  .comm-title{ font-size: 38px; }
+  .comm-subtitle{ font-size: 24px; }
+  .comm-cards{ grid-template-columns: 1fr; }
+  .comm-change{ min-width: 0; }
+}
