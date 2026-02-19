@@ -1,0 +1,170 @@
+/* MarketOverviewChart */
+.moCard{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.moTop{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.moTitleRow{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.moTitle{
+  margin: 0;
+  font-size: 14px;
+  font-weight: 1100;
+  letter-spacing: .02em;
+}
+
+.moSub{
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .72;
+}
+
+.moChip{
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1100;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+
+.moChip.up{ color: rgba(160,255,210,.98); }
+.moChip.down{ color: rgba(255,170,170,.98); }
+
+.moRight{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.moPrice{
+  text-align:right;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+}
+
+.moPriceLabel{
+  font-size: 11px;
+  font-weight: 900;
+  opacity: .75;
+}
+
+.moPriceValue{
+  font-size: 14px;
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.moTF{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+}
+
+.moTFBtn{
+  border: none;
+  background: transparent;
+  color: rgba(237,235,255,.75);
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.moTFBtn:hover{
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.95);
+}
+
+.moTFBtn.active{
+  background: rgba(255,255,255,.10);
+  color: rgba(237,235,255,.98);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* chart */
+.moChartWrap{
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.10);
+  overflow: hidden;
+}
+
+.moSvg{
+  width: 100%;
+  height: 320px;
+  display:block;
+}
+
+.moAxisText{
+  font-size: 12px;
+  font-weight: 900;
+  fill: rgba(237,235,255,.55);
+}
+
+.moBubble{
+  font-size: 12px;
+  font-weight: 1100;
+  fill: rgba(237,235,255,.92);
+}
+
+.moLegend{
+  margin-top: 10px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  opacity: .8;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.moLegendItem{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+.moDot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(170,150,255,.95);
+  box-shadow: 0 0 12px rgba(170,150,255,.35);
+}
+
+.moDot2{
+  background: rgba(160,255,210,.95);
+  box-shadow: 0 0 12px rgba(160,255,210,.35);
+}
+
+@media (max-width: 780px){
+  .moRight{ display:none; }
+  .moSvg{ height: 260px; }
+}

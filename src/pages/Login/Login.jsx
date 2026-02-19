@@ -1,63 +1,73 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./Login.css";
-import logo from "../../assets/logo.png"; // adjust path if needed
+import logo from "../../assets/logo.png";
+
+import { useAuth } from "../../auth/AuthProvider";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
+
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
 
   useEffect(() => {
-    // optional: autofocus email
     const el = document.getElementById("email");
     el?.focus();
   }, []);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setErr("");
+    setBusy(true);
 
-    // TODO: real auth later
-    // For now: pretend login succeeded
-    navigate("/dashboard");
+    try {
+      await login({ email, password, remember });
+
+      // ✅ redirect back if user was sent to login from a protected page
+      const to = location.state?.from ?? "/dashboard";
+
+      // go top on navigation
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+      navigate(to, { replace: true });
+    } catch (e2) {
+      setErr(e2?.message ?? "Login failed.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <div className="auth auth--tv">
-      {/* subtle background */}
       <div className="auth-bg" aria-hidden="true" />
       <div className="auth-noise" aria-hidden="true" />
 
       <div className="auth-wrap">
-        {/* top mini brand */}
         <Link className="auth-brand" to="/" aria-label="Back to home">
-          <img
-            src={logo}
-            alt="FXHB logo"
-            className="brand-logo"
-            draggable="false"
-          />
+          <img src={logo} alt="FXHB logo" className="brand-logo" draggable="false" />
         </Link>
 
         <section className="auth-card" aria-label="Login">
           <header className="auth-head">
             <h1 className="auth-title">Log in</h1>
-            <p className="auth-sub">
-              Welcome back. Continue to your workspace.
-            </p>
+            <p className="auth-sub">Welcome back. Continue to your workspace.</p>
           </header>
 
-          {/* Social */}
           <div className="auth-social">
-            <button className="auth-socialBtn" type="button">
-              <span className="auth-socialIcon" aria-hidden="true">
-                G
-              </span>
+            <button className="auth-socialBtn" type="button" disabled>
+              <span className="auth-socialIcon" aria-hidden="true">G</span>
               Continue with Google
             </button>
 
-            <button className="auth-socialBtn" type="button">
-              <span className="auth-socialIcon" aria-hidden="true">
-                
-              </span>
+            <button className="auth-socialBtn" type="button" disabled>
+              <span className="auth-socialIcon" aria-hidden="true"></span>
               Continue with Apple
             </button>
           </div>
@@ -66,7 +76,8 @@ export default function Login() {
             <span>or</span>
           </div>
 
-          {/* Form */}
+          {err ? <div className="auth-error" role="alert">{err}</div> : null}
+
           <form className="auth-form" onSubmit={handleSubmit}>
             <label className="auth-field">
               <span className="auth-label">Email</span>
@@ -77,6 +88,9 @@ export default function Login() {
                 placeholder="name@domain.com"
                 autoComplete="email"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={busy}
               />
             </label>
 
@@ -90,23 +104,31 @@ export default function Login() {
                   placeholder="••••••••"
                   autoComplete="current-password"
                   required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={busy}
                 />
               </div>
 
               <div className="auth-row auth-row--between">
                 <label className="auth-check">
-                  <input type="checkbox" />
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(e) => setRemember(e.target.checked)}
+                    disabled={busy}
+                  />
                   <span>Keep me signed in (30 days)</span>
                 </label>
 
-                <button className="auth-linkBtn" type="button">
+                <button className="auth-linkBtn" type="button" disabled={busy}>
                   Forgot password?
                 </button>
               </div>
             </label>
 
-            <button className="auth-submit" type="submit">
-              Log in
+            <button className="auth-submit" type="submit" disabled={busy}>
+              {busy ? "Logging in…" : "Log in"}
             </button>
 
             <p className="auth-foot">
@@ -120,14 +142,9 @@ export default function Login() {
 
         <p className="auth-legal">
           By continuing you agree to FXHB’s{" "}
-          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>
-            Terms
-          </a>{" "}
+          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>Terms</a>{" "}
           &{" "}
-          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>
-            Privacy Policy
-          </a>
-          .
+          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>Privacy Policy</a>.
         </p>
       </div>
     </div>

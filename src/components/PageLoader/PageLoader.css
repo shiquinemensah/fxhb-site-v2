@@ -1,0 +1,64 @@
+/* Fullscreen glass overlay */
+.plOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(16px) saturate(140%);
+
+  opacity: 1;
+  transition: opacity .26s ease;
+}
+
+.plOverlay.plOut{
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Center card (matches your tvCard vibe) */
+.plCard{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: 22px;
+  padding: 16px 18px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+  backdrop-filter: blur(12px);
+
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+/* Simple spinner */
+.plSpinner{
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+
+  border: 3px solid rgba(237,235,255,.18);
+  border-top-color: rgba(170,150,255,.95);
+
+  animation: plSpin .75s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(120, 90, 255, 0.35));
+}
+
+@keyframes plSpin{
+  to { transform: rotate(360deg); }
+}
+
+.plText{
+  font-weight: 1100;
+  letter-spacing: .01em;
+  color: rgba(237,235,255,.92);
+  opacity: .9;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .plSpinner{ animation: none; }
+  .plOverlay{ transition: none; }
+}

@@ -1,0 +1,552 @@
+/* Layout similar to the DALL·E mock */
+.tvMain--signalsMock{
+  max-width: 100%;
+}
+
+.sg2Top{
+  display:flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sg2Kpis{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sg2Kpi{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.22);
+  backdrop-filter: blur(12px);
+}
+
+.sg2KpiLabel{
+  font-weight: 950;
+  opacity: .78;
+  font-size: 12px;
+}
+
+.sg2KpiValue{
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.sg2KpiSub{
+  margin-top: 6px;
+  font-weight: 850;
+  opacity: .7;
+  font-size: 12px;
+}
+
+/* timeframe + buttons */
+.sg2Tf{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.22);
+  backdrop-filter: blur(12px);
+}
+
+.sg2TfLabel{
+  font-weight: 950;
+  opacity: .8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sg2TfPills{
+  display:flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.10);
+}
+
+.sg2TfBtn{
+  border: none;
+  background: transparent;
+  color: rgba(237,235,255,.75);
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: .18s ease;
+}
+.sg2TfBtn:hover{ background: rgba(255,255,255,.06); color: rgba(237,235,255,.95); }
+.sg2TfBtn.active{ background: rgba(255,255,255,.10); color: rgba(237,235,255,.98); }
+
+.sg2GhostBtn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 999px;
+  padding: 10px 12px;
+  font-weight: 950;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.sg2GhostBtn:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+
+/* Main grid like the mock */
+.sg2Grid{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 18px 18px;
+  display:grid;
+  grid-template-columns: 1.1fr 1fr 1.25fr;
+  gap: 16px;
+}
+
+/* Panels reuse tvPanel but add slight spacing */
+.sg2Panel{
+  overflow: hidden;
+}
+
+/* Current signal card */
+.sg2Current{
+  margin-top: 10px;
+  display:grid;
+  gap: 12px;
+}
+
+.sg2CurrentTop{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sg2Pair{
+  font-size: 22px;
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.sg2Side{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 1100;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+.sg2Side.buy{ color: rgba(160,255,210,.98); border-color: rgba(160,255,210,.20); background: rgba(160,255,210,.08); }
+.sg2Side.sell{ color: rgba(255,170,170,.98); border-color: rgba(255,170,170,.20); background: rgba(255,170,170,.08); }
+
+.sg2Levels{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2LevelRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  opacity: .92;
+}
+.sg2LevelRow span{ opacity: .72; font-weight: 900; }
+
+.sg2Btns{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sg2Primary,
+.sg2Secondary{
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.sg2Primary{
+  border: 1px solid rgba(160,255,210,.22);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+.sg2Primary:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+
+.sg2Secondary{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+}
+.sg2Secondary:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+
+.sg2Switch{
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+}
+
+.sg2SwitchTitle{
+  font-size: 12px;
+  font-weight: 1000;
+  opacity: .85;
+}
+
+.sg2SwitchList{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2SwitchItem{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: rgba(237,235,255,.92);
+  cursor:pointer;
+  transition: .18s ease;
+  font-weight: 950;
+}
+.sg2SwitchItem:hover{ background: rgba(255,255,255,.07); transform: translateY(-1px); }
+.sg2SwitchItem.active{ border-color: rgba(170,150,255,.24); background: rgba(120,90,255,.10); }
+
+.sg2Muted{ opacity: .72; font-weight: 850; }
+
+/* Charts */
+.sg2ChartWrap{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2Chart{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.10);
+  overflow:hidden;
+}
+
+.sg2Svg{
+  width: 100%;
+  display:block;
+}
+
+.sg2ChartNote{
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .72;
+}
+
+.sg2Live{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2LiveChart{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.10);
+  overflow:hidden;
+}
+
+.sg2Bubble{
+  font-size: 12px;
+  font-weight: 1100;
+  fill: rgba(237,235,255,.92);
+}
+
+.sg2Indicators{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 900;
+  opacity: .85;
+  font-size: 12px;
+}
+
+.sg2ChipBtn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-weight: 1000;
+  cursor:pointer;
+  transition: .18s ease;
+}
+.sg2ChipBtn:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+
+/* level lines/tags in live chart */
+.sg2Level{
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  opacity: .95;
+}
+.sg2Level.entry{ stroke: rgba(160,255,210,.85); }
+.sg2Level.tp{ stroke: rgba(255,170,170,.85); }
+.sg2Level.sl{ stroke: rgba(255,210,150,.85); }
+
+.sg2Tag{
+  stroke: rgba(255,255,255,.14);
+  fill: rgba(0,0,0,.35);
+}
+.sg2Tag.entry{ fill: rgba(160,255,210,.18); }
+.sg2Tag.tp{ fill: rgba(255,170,170,.18); }
+.sg2Tag.sl{ fill: rgba(255,210,150,.18); }
+
+.sg2TagText{
+  font-size: 12px;
+  font-weight: 1100;
+  fill: rgba(237,235,255,.92);
+}
+
+/* Overview */
+.sg2Overview{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2OverviewRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 900;
+  opacity: .95;
+}
+.sg2OverviewRow span{ opacity: .75; font-weight: 900; }
+
+.sg2Thesis{
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+}
+.sg2ThesisLabel{
+  font-size: 12px;
+  font-weight: 1000;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.sg2ThesisText{
+  font-weight: 850;
+  opacity: .78;
+  line-height: 1.35;
+}
+
+.sg2Checklist{
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+.sg2Check{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-weight: 900;
+  opacity: .9;
+}
+
+/* Trade history table */
+.sg2Table .tvTr{
+  grid-template-columns: 1.2fr .8fr .7fr .8fr .8fr .8fr;
+}
+
+.sg2MiniChartRow{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Sentiment */
+.sg2Sentiment{
+  margin-top: 10px;
+  display:grid;
+  gap: 12px;
+}
+
+.sg2Gauge{
+  display:flex;
+  justify-content:center;
+}
+
+.sg2GaugeArc{
+  position: relative;
+  width: 220px;
+  height: 120px;
+  border-radius: 220px 220px 0 0;
+  border: 18px solid rgba(255,255,255,.10);
+  border-bottom: 0;
+  background:
+    conic-gradient(
+      rgba(160,255,210,.65) 0deg,
+      rgba(160,255,210,.65) 117deg,
+      rgba(255,170,170,.65) 117deg,
+      rgba(255,170,170,.65) 180deg
+    );
+  overflow:hidden;
+}
+
+.sg2GaugeNeedle{
+  position:absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2px;
+  height: 110px;
+  transform-origin: bottom center;
+  background: rgba(237,235,255,.85);
+  box-shadow: 0 0 18px rgba(170,150,255,.35);
+}
+
+.sg2GaugeCenter{
+  position:absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  text-align:center;
+}
+
+.sg2GaugeLabel{
+  font-weight: 1100;
+  font-size: 18px;
+}
+
+.sg2GaugeValue{
+  margin-top: 4px;
+  font-weight: 1100;
+  font-size: 24px;
+  color: rgba(160,255,210,.98);
+}
+
+.sg2SentimentSplit{
+  display:grid;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.sg2SplitRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 1000;
+}
+
+.sg2SmallCharts{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* News */
+.sg2Span2{ grid-column: span 2; }
+.sg2Span1{ grid-column: span 1; }
+
+.sg2News{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2NewsRow{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 900;
+  opacity: .92;
+}
+
+.sg2Dot{
+  opacity: .9;
+}
+
+/* Upcoming */
+.sg2Upcoming{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.sg2UpcomingHead{
+  display:grid;
+  grid-template-columns: 1fr .8fr .8fr;
+  gap: 10px;
+  font-weight: 1000;
+  opacity: .75;
+  padding: 0 4px;
+}
+
+.sg2UpcomingRow{
+  display:grid;
+  grid-template-columns: 1fr .8fr .8fr;
+  gap: 10px;
+  align-items:center;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 900;
+  opacity: .92;
+}
+
+.sg2Badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  font-weight: 1000;
+}
+
+/* Responsive */
+@media (max-width: 1180px){
+  .sg2Top{
+    flex-direction: column;
+  }
+  .sg2Grid{
+    grid-template-columns: 1fr;
+  }
+  .sg2Span2{ grid-column: span 1; }
+}

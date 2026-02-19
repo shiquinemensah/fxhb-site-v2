@@ -1,12 +1,16 @@
-import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import logo from "../../assets/logo.png"; // adjust path if needed
-import "./Nav.css"
+import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import logo from "../../assets/logo.png";
+import "./Nav.css";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Optional: shrink navbar/logo on scroll (premium feel)
+  const burgerRef = useRef(null);
+  const drawerRef = useRef(null);
+
+  // shrink navbar/logo on scroll (premium feel)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -14,25 +18,65 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // close on ESC, lock body scroll when open
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+
+    if (drawerOpen) {
+      document.addEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "hidden";
+      // focus first actionable in drawer
+      setTimeout(() => {
+        const first = drawerRef.current?.querySelector("a,button,[tabindex='0']");
+        first?.focus?.();
+      }, 0);
+    } else {
+      document.body.style.overflow = "";
+      // return focus to burger
+      setTimeout(() => burgerRef.current?.focus?.(), 0);
+    }
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
+  function openDrawer() {
+    setDrawerOpen(true);
+  }
+
+  function closeDrawer() {
+    setDrawerOpen(false);
+  }
+
+  function toggleDrawer() {
+    setDrawerOpen((v) => !v);
+  }
+
   return (
     <header className={`nav ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-inner">
         {/* ================= LEFT ================= */}
         <div className="nav-left">
           <button
+            ref={burgerRef}
             className="burger"
             id="burger"
             type="button"
-            aria-label="Open menu"
-            aria-expanded="false"
+            aria-label={drawerOpen ? "Close menu" : "Open menu"}
+            aria-expanded={drawerOpen}
             aria-controls="drawer"
+            onClick={toggleDrawer}
           >
             <span></span>
             <span></span>
             <span></span>
           </button>
 
-          {/* ✅ LOGO REPLACES TEXT */}
+          {/* ✅ LOGO */}
           <Link className="brand" to="/" aria-label="Home">
             <img
               src={logo}
@@ -72,28 +116,59 @@ export default function Nav() {
               <i className="fa-solid fa-user"></i>
             </Link>
 
-            <a className="cta" href="#">
+            <Link className="cta" to="/register">
               Get started
-            </a>
+            </Link>
           </div>
         </div>
       </div>
 
       {/* ================= DRAWER ================= */}
-      <div
-        className="drawer-overlay"
-        id="drawerOverlay"
-        aria-hidden="true"
-      ></div>
+      <button
+        className={`drawer-overlay ${drawerOpen ? "open" : ""}`}
+        type="button"
+        aria-hidden={!drawerOpen}
+        onClick={closeDrawer}
+        tabIndex={drawerOpen ? 0 : -1}
+      />
 
-      <aside className="drawer" id="drawer" aria-hidden="true">
-        <nav className="drawer-links" aria-label="Primary">
-          <a href="#">Products</a>
-          <a href="#">Community</a>
-          <a href="#">Markets</a>
-          <a href="#">Brokers</a>
-          <a href="#">More</a>
+      <aside
+        ref={drawerRef}
+        className={`drawer ${drawerOpen ? "open" : ""}`}
+        id="drawer"
+        aria-hidden={!drawerOpen}
+      >
+        <div className="drawer-top">
+          <div className="drawer-title">Menu</div>
+
+          {/* ✅ X close button */}
+          <button
+            className="drawer-close"
+            type="button"
+            onClick={closeDrawer}
+            aria-label="Close menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <nav className="drawer-links" aria-label="Primary" onClick={closeDrawer}>
+          <NavLink to="/education">Education</NavLink>
+          <NavLink to="/community">Community</NavLink>
+          <NavLink to="/news">News</NavLink>
+          <a href="/markets">Markets</a>
+          <a href="/brokers">Brokers</a>
+          <a href="/more">More</a>
         </nav>
+
+        <div className="drawer-foot">
+          <Link className="drawer-cta" to="/login" onClick={closeDrawer}>
+            Sign in
+          </Link>
+          <Link className="drawer-cta solid" to="/register" onClick={closeDrawer}>
+            Create account
+          </Link>
+        </div>
       </aside>
     </header>
   );

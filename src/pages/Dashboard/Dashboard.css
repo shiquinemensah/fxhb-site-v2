@@ -1,0 +1,356 @@
+/* ========== polish + “screen UI” feel ========== */
+
+.tvTop {
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+.tvLogo{
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+
+/* Main grid spacing closer to mock */
+.tvMain{
+  max-width: 100%;
+  padding: 18px 18px 28px;
+  gap: 18px;
+  margin-left: 200px;
+  margin-right: 200px;
+}
+
+/* Left column becomes “dashboard grid” */
+.tvCol--left{
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  margin-left: 200px;
+  margin-right: 200px;
+}
+
+/* KPI row */
+.tvKpis{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tvKpi{
+  position: relative;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+  backdrop-filter: blur(14px) saturate(135%);
+  overflow: hidden;
+}
+
+.tvKpi::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(600px 260px at 10% 0%, rgba(76,125,255,.18), transparent 55%),
+    radial-gradient(520px 220px at 90% 20%, rgba(177,60,255,.16), transparent 60%);
+  opacity: .9;
+  pointer-events:none;
+}
+
+.tvKpi > *{ position: relative; z-index: 1; }
+
+.tvKpiLabel{
+  font-weight: 900;
+  opacity: .78;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+.tvKpiValue{
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.tvKpiDelta{
+  margin-top: 8px;
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .9;
+}
+
+.tvKpiDelta--up{ color: rgba(150,255,200,.95); }
+.tvKpiDelta--down{ color: rgba(255,160,160,.95); }
+
+.tvKpi--profit .tvKpiValue{
+  color: rgba(170,255,210,.98);
+}
+
+.tvPills{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.tvPill{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .95;
+}
+
+.tvMiniBtn{
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(237,235,255,.92);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-weight: 900;
+  cursor:pointer;
+  transition: .18s ease;
+}
+.tvMiniBtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.12); }
+
+/* Panels (big chart + bottom tiles) */
+.tvPanel{
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.035));
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.tvPanel--chart{
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tvPanel--chart::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(720px 280px at 60% 0%, rgba(76,125,255,.14), transparent 60%),
+    radial-gradient(680px 280px at 30% 100%, rgba(255,79,216,.10), transparent 60%);
+  pointer-events:none;
+  opacity: .9;
+}
+
+.tvPanel--chart > *{ position: relative; z-index: 1; }
+
+.tvPanelTop{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tvPanelTitle{
+  margin: 0;
+  font-size: 16px;
+  font-weight: 1100;
+}
+
+.tvPanelActions{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+.tvIconBtn{
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.90);
+  cursor:pointer;
+  font-weight: 1000;
+}
+.tvIconBtn:hover{ background: rgba(255,255,255,.10); }
+
+/* Bottom grid */
+.tvBottomGrid{
+  display:grid;
+  grid-template-columns: 1.35fr .85fr;
+  gap: 16px;
+}
+
+/* Table style like the mock */
+.tvTable{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tvTr{
+  display:grid;
+  grid-template-columns: 1.2fr .6fr .8fr .8fr .7fr .8fr;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items:center;
+  font-weight: 850;
+  font-size: 13px;
+}
+
+.tvTh{
+  background: rgba(255,255,255,.06);
+  font-weight: 1000;
+  opacity: .9;
+}
+
+.tvTr:not(.tvTh){
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.tvAsset{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+.tvFlag{
+  width: 22px;
+  height: 22px;
+  display:grid;
+  place-items:center;
+  border-radius: 8px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.tvSide{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+.tvSide--buy{ color: rgba(160,255,210,.98); }
+.tvSide--sell{ color: rgba(255,170,170,.98); }
+
+.tvStatus{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 1000;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+.tvStatus--open{
+  border-color: rgba(160,255,210,.25);
+}
+
+.tvUp{ color: rgba(160,255,210,.98); }
+.tvDown{ color: rgba(255,170,170,.98); }
+
+.tvHint{
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .75;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Signals */
+.tvSignal{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.tvSignalHead{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tvSignalPair{
+  font-weight: 1100;
+  font-size: 14px;
+}
+.tvSignalRows{
+  margin-top: 10px;
+  display:grid;
+  gap: 6px;
+  opacity: .92;
+  font-weight: 850;
+}
+
+/* Right rail mini list like the mock */
+.tvMiniList{
+  margin-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+.tvMiniRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 900;
+}
+
+/* Responsive */
+@media (max-width: 1180px){
+  .tvKpis{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tvBottomGrid{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 980px){
+  .tvMain{ grid-template-columns: 1fr; }
+  .tvSearch{ display:none; }
+}
+
+/* --- Market chart spacing inside tvPanel--chart --- */
+.tvPanel--chart{
+  overflow: hidden;
+}
+
+.tvPanel--chart .moCard{
+  margin-top: 10px; /* sits under tvPanelTop */
+}
+
+
+aside.tvCol.tvCol--right {
+    margin-left: 200px;
+    margin-right: 200px;
+}
+
+section.tvCol.tvCol--center {
+    margin-left: 200px;
+    margin-right: 200px;
+}
+
+aside.tvCol.tvCol--rightRail {
+    margin-left: 200px;
+    margin-right: 200px;
+}
+
+aside.tvCol.tvCol--leftRail {
+    margin-left: 200px;
+    margin-right: 200px;
+}

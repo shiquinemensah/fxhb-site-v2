@@ -1,11 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import "./Register.css";
-import logo from "../../assets/logo.png"; // adjust path if needed
+import logo from "../../assets/logo.png";
 
+import { useAuth } from "../../auth/AuthProvider"; // ✅ NEW
 
 export default function Register() {
   const navigate = useNavigate();
+  const { register, login } = useAuth(); // ✅ NEW
 
   const [form, setForm] = useState({
     name: "",
@@ -19,10 +21,18 @@ export default function Register() {
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
+  // ✅ NEW
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     const el = document.getElementById("name");
     el?.focus();
   }, []);
+
+  /* =========================
+     VALIDATION (unchanged)
+  ========================= */
 
   const passwordError = useMemo(() => {
     if (!form.password) return "";
@@ -45,37 +55,62 @@ export default function Register() {
     form.confirmPassword &&
     !passwordError &&
     !confirmError &&
-    form.agree;
+    form.agree &&
+    !busy;
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     setForm((p) => ({ ...p, [name]: type === "checkbox" ? checked : value }));
   }
 
-  function handleSubmit(e) {
+  /* =========================
+     ✅ REAL REGISTER FLOW
+  ========================= */
+
+  async function handleSubmit(e) {
     e.preventDefault();
     if (!canSubmit) return;
 
-    // TODO: real signup later
-    // For now: pretend signup succeeded
-    navigate("/dashboard");
+    setError("");
+    setBusy(true);
+
+    try {
+      // create account
+      await register({
+        name: form.name,
+        email: form.email,
+        password: form.password,
+      });
+
+      // auto-login
+      await login({
+        email: form.email,
+        password: form.password,
+        remember: true,
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setError(err?.message || "Unable to create account.");
+    } finally {
+      setBusy(false);
+    }
   }
+
+  /* =========================
+     UI
+  ========================= */
 
   return (
     <div className="auth auth--tv">
-      {/* subtle background */}
       <div className="auth-bg" aria-hidden="true" />
       <div className="auth-noise" aria-hidden="true" />
 
       <div className="auth-wrap">
-        {/* top mini brand */}
         <Link className="auth-brand" to="/" aria-label="Back to home">
-          <img
-            src={logo}
-            alt="FXHB logo"
-            className="brand-logo"
-            draggable="false"
-          />
+          <img src={logo} alt="FXHB logo" className="brand-logo" draggable="false" />
         </Link>
 
         <section className="auth-card" aria-label="Register">
@@ -84,29 +119,32 @@ export default function Register() {
             <p className="auth-sub">Start your trading workspace in minutes.</p>
           </header>
 
-          {/* Social */}
+          {/* Social (future) */}
           <div className="auth-social">
-            <button className="auth-socialBtn" type="button">
-              <span className="auth-socialIcon" aria-hidden="true">
-                G
-              </span>
+            <button className="auth-socialBtn" type="button" disabled>
+              <span className="auth-socialIcon">G</span>
               Continue with Google
             </button>
 
-            <button className="auth-socialBtn" type="button">
-              <span className="auth-socialIcon" aria-hidden="true">
-                
-              </span>
+            <button className="auth-socialBtn" type="button" disabled>
+              <span className="auth-socialIcon"></span>
               Continue with Apple
             </button>
           </div>
 
-          <div className="auth-divider" role="separator" aria-label="or">
+          <div className="auth-divider" role="separator">
             <span>or</span>
           </div>
 
-          {/* Form */}
+          {/* ✅ ERROR MESSAGE */}
+          {error && (
+            <div className="auth-error" role="alert">
+              {error}
+            </div>
+          )}
+
           <form className="auth-form" onSubmit={handleSubmit}>
+            {/* Name */}
             <label className="auth-field">
               <span className="auth-label">Full name</span>
               <input
@@ -115,185 +153,112 @@ export default function Register() {
                 name="name"
                 type="text"
                 placeholder="John Doe"
-                autoComplete="name"
                 value={form.name}
                 onChange={handleChange}
+                disabled={busy}
                 required
               />
             </label>
 
+            {/* Email */}
             <label className="auth-field">
               <span className="auth-label">Email</span>
               <input
-                id="email"
                 className="auth-input"
                 name="email"
                 type="email"
                 placeholder="name@domain.com"
-                autoComplete="email"
                 value={form.email}
                 onChange={handleChange}
+                disabled={busy}
                 required
               />
             </label>
 
+            {/* Password */}
             <label className="auth-field">
               <span className="auth-label">Password</span>
 
               <div className="auth-row" style={{ gap: 10 }}>
                 <input
-                  id="password"
                   className="auth-input"
                   name="password"
                   type={showPass ? "text" : "password"}
                   placeholder="Create a password"
-                  autoComplete="new-password"
                   value={form.password}
                   onChange={handleChange}
+                  disabled={busy}
                   required
-                  aria-invalid={Boolean(passwordError)}
                 />
 
                 <button
                   className="auth-linkBtn"
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
-                  aria-label={showPass ? "Hide password" : "Show password"}
-                  style={{ whiteSpace: "nowrap" }}
                 >
                   {showPass ? "Hide" : "Show"}
                 </button>
               </div>
 
-              {passwordError ? (
-                <p
-                  style={{
-                    margin: "6px 0 0",
-                    fontSize: 12,
-                    color: "rgba(237,235,255,.72)",
-                  }}
-                >
-                  {passwordError}
-                </p>
-              ) : (
-                <p
-                  style={{
-                    margin: "6px 0 0",
-                    fontSize: 12,
-                    color: "rgba(237,235,255,.55)",
-                  }}
-                >
-                  Use 8+ characters. Mix letters and numbers for better
-                  security.
-                </p>
+              {passwordError && (
+                <p style={{ fontSize: 12, color: "#ff5c7a" }}>{passwordError}</p>
               )}
             </label>
 
+            {/* Confirm */}
             <label className="auth-field">
               <span className="auth-label">Confirm password</span>
 
               <div className="auth-row" style={{ gap: 10 }}>
                 <input
-                  id="confirmPassword"
                   className="auth-input"
                   name="confirmPassword"
                   type={showConfirm ? "text" : "password"}
                   placeholder="Repeat your password"
-                  autoComplete="new-password"
                   value={form.confirmPassword}
                   onChange={handleChange}
+                  disabled={busy}
                   required
-                  aria-invalid={Boolean(confirmError)}
                 />
 
                 <button
                   className="auth-linkBtn"
                   type="button"
                   onClick={() => setShowConfirm((v) => !v)}
-                  aria-label={
-                    showConfirm
-                      ? "Hide confirm password"
-                      : "Show confirm password"
-                  }
-                  style={{ whiteSpace: "nowrap" }}
                 >
                   {showConfirm ? "Hide" : "Show"}
                 </button>
               </div>
 
-              {confirmError ? (
-                <p
-                  style={{
-                    margin: "6px 0 0",
-                    fontSize: 12,
-                    color: "rgba(255,92,122,.92)",
-                  }}
-                >
-                  {confirmError}
-                </p>
-              ) : null}
+              {confirmError && (
+                <p style={{ fontSize: 12, color: "#ff5c7a" }}>{confirmError}</p>
+              )}
             </label>
 
-            <div
-              className="auth-row auth-row--between"
-              style={{ marginTop: 2 }}
-            >
-              <label
-                className="auth-check"
-                style={{ alignItems: "flex-start" }}
-              >
-                <input
-                  type="checkbox"
-                  name="agree"
-                  checked={form.agree}
-                  onChange={handleChange}
-                  required
-                />
-                <span>
-                  I agree to FXHB’s{" "}
-                  <a
-                    className="auth-link"
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    Terms
-                  </a>{" "}
-                  &{" "}
-                  <a
-                    className="auth-link"
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    Privacy Policy
-                  </a>
-                  .
-                </span>
-              </label>
-            </div>
-
-            <label className="auth-check" style={{ marginTop: 2 }}>
+            {/* Terms */}
+            <label className="auth-check">
               <input
                 type="checkbox"
-                name="marketing"
-                checked={form.marketing}
+                name="agree"
+                checked={form.agree}
                 onChange={handleChange}
+                disabled={busy}
+                required
               />
-              <span>
-                Send me product updates and market insights (optional)
-              </span>
+              <span>I agree to the Terms & Privacy Policy.</span>
             </label>
 
+            {/* Submit */}
             <button
               className="auth-submit"
               type="submit"
               disabled={!canSubmit}
               style={{
-                opacity: canSubmit ? 1 : 0.55,
+                opacity: canSubmit ? 1 : 0.5,
                 cursor: canSubmit ? "pointer" : "not-allowed",
-                transform: "none",
               }}
             >
-              Create account
+              {busy ? "Creating…" : "Create account"}
             </button>
 
             <p className="auth-foot">
@@ -304,18 +269,6 @@ export default function Register() {
             </p>
           </form>
         </section>
-
-        <p className="auth-legal">
-          Creating an account means you accept our{" "}
-          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>
-            Terms
-          </a>{" "}
-          &{" "}
-          <a className="auth-link" href="#" onClick={(e) => e.preventDefault()}>
-            Privacy Policy
-          </a>
-          .
-        </p>
       </div>
     </div>
   );
