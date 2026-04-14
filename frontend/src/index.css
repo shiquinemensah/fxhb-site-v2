@@ -1,0 +1,90 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --scrollbar-track: rgba(12, 14, 27, 0.96);
+  --scrollbar-thumb: linear-gradient(180deg, rgba(76, 125, 255, 0.88), rgba(177, 60, 255, 0.88));
+  --scrollbar-thumb-hover: linear-gradient(180deg, rgba(110, 154, 255, 0.96), rgba(205, 104, 255, 0.96));
+  --scrollbar-border: rgba(255, 255, 255, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scrollbar-color: rgba(140, 110, 255, 0.9) rgba(12, 14, 27, 0.96);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #070913;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+body p {
+  font-weight: 300 !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background:
+    linear-gradient(180deg, rgba(23, 28, 54, 0.35), rgba(10, 12, 23, 0.92)),
+    var(--scrollbar-track);
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid rgba(8, 10, 20, 0.92);
+  box-shadow:
+    0 0 0 1px var(--scrollbar-border),
+    0 10px 24px rgba(70, 56, 153, 0.24);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner {
+  background: rgba(10, 12, 23, 0.96);
+}

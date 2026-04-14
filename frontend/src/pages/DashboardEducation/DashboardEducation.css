@@ -1,0 +1,252 @@
+.tvMain--dashboardEducation{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.deHero,
+.dePanel{
+  padding: 16px;
+  border-radius: 22px;
+}
+
+.deHero{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.deEyebrow{
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+
+.deTitle{
+  margin: 6px 0 0;
+  font-size: 30px;
+  font-weight: 1100;
+  line-height: 1.08;
+}
+
+.deSub{
+  margin-top: 8px;
+  max-width: 760px;
+  line-height: 1.5;
+  font-weight: 400;
+  opacity: .78;
+}
+
+.deHeroActions{
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.deBadge,
+.dePill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+.deBadge.basic,
+.dePill.free{
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(237,235,255,.9);
+}
+
+.deBadge.premium,
+.dePill.premium{
+  background: rgba(120,90,255,.12);
+  border: 1px solid rgba(170,150,255,.24);
+  color: rgba(190,176,255,.98);
+}
+
+.dePill--recommended{
+  background: rgba(255,204,102,.12);
+  border: 1px solid rgba(255,204,102,.2);
+  color: rgba(255,218,150,.96);
+}
+
+.deUpgradeBtn,
+.deOpenBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(170,150,255,.24);
+  background: rgba(120,90,255,.10);
+  color: rgba(190,176,255,.98);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 1000;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom:10px ;
+}
+
+.deGrid{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 16px;
+}
+
+.deCourseGrid,
+.deNotesList{
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.deCourseGrid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.deCourseCard,
+.deNoteRow{
+  position: relative;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.12);
+  color: rgba(237,235,255,.92);
+  border-radius: 18px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.deCardTop,
+.deMetaRow,
+.deActions{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.deCardTop{
+  margin-bottom: 10px;
+}
+
+.deCourseCard strong,
+.deNoteRow strong{
+  display: block;
+  font-size: 16px;
+  font-weight: 1000;
+}
+
+.deCourseCard p,
+.deNoteRow p,
+.deLockOverlay span,
+.deModalSummary,
+.deModalBody{
+  margin: 8px 0 0;
+  line-height: 1.5;
+  opacity: .8;
+}
+
+.deMeta,
+.deMetaRow{
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  opacity: .74;
+}
+
+.deNoteRow{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deCourseCard--locked,
+.deNoteRow--locked{
+  min-height: 190px;
+}
+
+.deCourseCard--locked > :not(.deLockOverlay),
+.deNoteRow--locked > :not(.deNoteUpgrade){
+  filter: blur(3px) saturate(.65);
+  opacity: .56;
+  pointer-events: none;
+  transition: .24s ease;
+}
+
+.deLockOverlay,
+.deNoteUpgrade{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(120,120,140,.16), rgba(48,48,60,.36));
+  backdrop-filter: blur(10px);
+  opacity: .84;
+  transition: .24s ease;
+}
+
+.deNoteUpgrade{
+  font-weight: 1000;
+  color: rgba(237,235,255,.92);
+}
+
+.deCourseCard--locked:hover .deLockOverlay,
+.deNoteRow--locked:hover .deNoteUpgrade{
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(120,90,255,.18), rgba(48,48,60,.48));
+}
+
+.deCourseCard--locked:hover > :not(.deLockOverlay),
+.deNoteRow--locked:hover > :not(.deNoteUpgrade){
+  transform: scale(.985);
+}
+
+.deModalOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0,0,0,.58);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.deModal{
+  width: min(720px, 100%);
+  max-height: min(88vh, 860px);
+  overflow: auto;
+  border-radius: 22px;
+  padding: 16px;
+}
+
+@media (max-width: 920px){
+  .deGrid,
+  .deCourseGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px){
+  .deHero,
+  .deNoteRow{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .deHeroActions{
+    justify-items: start;
+  }
+}

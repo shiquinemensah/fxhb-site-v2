@@ -1,0 +1,243 @@
+.tvMain--upgrade{
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px;
+  display:grid;
+  gap: 16px;
+}
+
+.upHero,
+.upPaymentBox{
+  padding: 16px;
+  border-radius: 22px;
+}
+
+.upEyebrow{
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+
+.upTitle{
+  margin: 6px 0 0;
+  font-size: 34px;
+  font-weight: 1100;
+}
+
+.upSub{
+  margin-top: 8px;
+  font-weight: 850;
+  opacity: .76;
+  line-height: 1.45;
+}
+
+.upHeroPrice{
+  font-size: 34px;
+  font-weight: 1100;
+  color: rgba(182,255,45,.95);
+}
+
+.upBoxTop{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 14px;
+}
+
+.upPlan{
+  font-size: 13px;
+  font-weight: 1000;
+  opacity: .8;
+}
+
+.upAmount{
+  display:block;
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 1100;
+}
+
+.upStatus{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  font-size: 11px;
+  font-weight: 1000;
+  text-transform: capitalize;
+}
+
+.upError{
+  margin-top: 14px;
+  border: 1px solid rgba(255,120,120,.18);
+  background: rgba(255,120,120,.08);
+  color: rgba(255,210,210,.95);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-weight: 850;
+}
+
+.upMethodTabs{
+  margin-top: 16px;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.upMethodTab{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  color: rgba(237,235,255,.92);
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: 1000;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.upMethodTab.active{
+  border-color: rgba(170,150,255,.30);
+  background: rgba(120,90,255,.12);
+  transform: translateY(-1px);
+}
+
+.upFieldGrid{
+  margin-top: 16px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.upFieldGrid--card{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.upField{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.upField span{
+  display:block;
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .8;
+}
+
+.upInput{
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  outline: none;
+  font-weight: 900;
+}
+
+.upCardBox,
+.upWalletPanel,
+.upVerification{
+  margin-top: 16px;
+  display:grid;
+  gap: 12px;
+}
+
+.upMethodStage{
+  transition: opacity .18s ease, transform .18s ease, filter .18s ease;
+  transform-origin: top center;
+}
+
+.upMethodStage.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.upMethodStage.is-fading{
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(6px);
+}
+
+.upSecureNote,
+.upReferenceCard{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.upSecureNote{
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.45;
+  opacity: .82;
+}
+
+.upReferenceCard strong{
+  display:block;
+  font-weight: 1100;
+}
+
+.upReferenceCard span{
+  display:block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  opacity: .88;
+}
+
+.upWalletBtn{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  color: rgba(237,235,255,.96);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 1100;
+  cursor: pointer;
+}
+
+.upWalletBtn--google{
+  border-color: rgba(112,197,255,.22);
+  background: linear-gradient(180deg, rgba(112,197,255,.20), rgba(255,255,255,.05));
+}
+
+.upBtn{
+  margin-top: 16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.upBtn--primary{
+  border: 1px solid rgba(170,150,255,.22);
+  background: rgba(120,90,255,.10);
+  color: rgba(170,150,255,.98);
+}
+
+.upBtn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.10);
+}
+
+@media (max-width: 780px){
+  .upFieldGrid,
+  .upFieldGrid--card,
+  .upMethodTabs{
+    grid-template-columns: 1fr;
+  }
+}

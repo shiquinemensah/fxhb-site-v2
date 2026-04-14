@@ -1,0 +1,109 @@
+/* Fullscreen glass overlay */
+.plOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: rgba(0,0,0,.48);
+  backdrop-filter: blur(8px) saturate(120%);
+
+  opacity: 1;
+  transition: opacity .16s ease;
+  overflow: hidden;
+}
+
+.plOverlay.plOut{
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plOverlay::before{
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(700px 420px at 18% 22%, rgba(76,125,255,.18), transparent 58%),
+    radial-gradient(720px 460px at 82% 28%, rgba(177,60,255,.18), transparent 58%),
+    radial-gradient(880px 520px at 50% 82%, rgba(255,79,216,.12), transparent 62%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Center card (matches your tvCard vibe) */
+.plCard{
+  position: relative;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)),
+    radial-gradient(circle at top right, rgba(120,90,255,.24), transparent 38%),
+    rgba(15,18,30,.76);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 22px 70px rgba(0,0,0,.4);
+  backdrop-filter: blur(10px);
+
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  transform: translateY(0);
+  animation: plSlideIn .2s ease;
+  overflow: hidden;
+}
+
+.plCard::before{
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: linear-gradient(115deg, transparent 22%, rgba(255,255,255,.14) 48%, transparent 70%);
+  transform: translateX(-36%) rotate(8deg);
+  animation: plSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Simple spinner */
+.plSpinner{
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+
+  border: 3px solid rgba(237,235,255,.18);
+  border-top-color: rgba(170,150,255,.95);
+
+  animation: plSpin .95s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(120, 90, 255, 0.35));
+}
+
+@keyframes plSpin{
+  to { transform: rotate(360deg); }
+}
+
+.plText{
+  font-weight: 1100;
+  letter-spacing: .01em;
+  color: rgba(237,235,255,.92);
+  opacity: .9;
+}
+
+@keyframes plSlideIn{
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes plSweep{
+  0%{ transform: translateX(-40%) rotate(8deg); opacity: 0; }
+  35%{ opacity: .55; }
+  100%{ transform: translateX(26%) rotate(8deg); opacity: 0; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .plSpinner{ animation: none; }
+  .plOverlay{ transition: none; }
+  .plCard,
+  .plCard::before{
+    animation: none;
+  }
+}

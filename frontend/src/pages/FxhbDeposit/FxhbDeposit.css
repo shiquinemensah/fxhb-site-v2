@@ -1,0 +1,244 @@
+.tvMain--fxhbDeposit{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.fdHero,
+.fdPanel{
+  padding: 14px;
+  border-radius: 22px;
+}
+
+.fdHero{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fdEyebrow{
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+
+.fdTitle{
+  margin: 6px 0 0;
+  font-size: 30px;
+  font-weight: 1100;
+}
+
+.fdSub,
+.fdInlineNote,
+.fdMethodCard span,
+.fdBalanceRow span,
+.fdEmpty,
+.fdCheckItem{
+  margin-top: 8px;
+  font-weight: 850;
+  opacity: .76;
+  line-height: 1.45;
+}
+
+.fdHeroActions{
+  display: flex;
+  align-items: center;
+}
+
+.fdGrid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+  gap: 16px;
+}
+
+.fdSide{
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.fdMethodGrid,
+.fdForm,
+.fdChecklist,
+.fdBalances,
+.fdReceipt{
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.fdMethodGrid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fdMethodCard,
+.fdSummaryCard,
+.fdDetailsCard,
+.fdBalanceRow,
+.fdCheckItem{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.fdMethodCard{
+  padding: 12px;
+  text-align: left;
+  color: rgba(237,235,255,.92);
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.fdMethodCard:hover{
+  background: rgba(255,255,255,.08);
+  transform: translateY(-1px);
+}
+
+.fdMethodCard.active{
+  border-color: rgba(160,255,210,.18);
+  background: rgba(160,255,210,.08);
+}
+
+.fdMethodCard strong,
+.fdSummaryRow strong,
+.fdBalanceRow strong{
+  font-weight: 1100;
+}
+
+.fdField{
+  display: grid;
+  gap: 8px;
+}
+
+.fdField span{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .75;
+}
+
+.fdInput{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.12);
+  color: rgba(237,235,255,.92);
+  outline: none;
+  font-weight: 900;
+}
+
+.fdInput option{
+  background: #0b1020;
+}
+
+.fdSummaryCard,
+.fdDetailsCard,
+.fdReceipt{
+  padding: 12px;
+}
+
+.fdSummaryRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fdSummaryRow + .fdSummaryRow{
+  margin-top: 10px;
+}
+
+.fdSummaryRow span{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .72;
+}
+
+.fdCheckItem{
+  padding: 12px;
+}
+
+.fdBalanceRow{
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fdPanel--success{
+  border-color: rgba(160,255,210,.18);
+  background: rgba(160,255,210,.05);
+}
+
+.fdBtn{
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 1000;
+  cursor: pointer;
+  transition: .18s ease;
+  text-decoration: none;
+}
+
+.fdBtn:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.fdBtn--primary{
+  border-color: rgba(160,255,210,.22);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+
+.fdBtn--ghost{
+  border-color: rgba(170,150,255,.20);
+  background: rgba(120,90,255,.10);
+  color: rgba(170,150,255,.98);
+}
+
+.fdToast{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 96;
+  border: 1px solid rgba(160,255,210,.20);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 1000;
+  box-shadow: 0 18px 60px rgba(0,0,0,.24);
+}
+
+.fdToast.bad{
+  border-color: rgba(255,170,170,.20);
+  background: rgba(255,170,170,.10);
+  color: rgba(255,170,170,.98);
+}
+
+@media (max-width: 1180px){
+  .fdGrid,
+  .fdMethodGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px){
+  .fdHero,
+  .fdSummaryRow,
+  .fdBalanceRow{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

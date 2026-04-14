@@ -1,0 +1,299 @@
+@keyframes appBackgroundMove {
+  100% {
+    transform: translate3d(0, 0, 1px) rotate(360deg);
+  }
+}
+
+.appBackground {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #070913;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.appBackgroundOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.56), rgba(0,0,0,.64)),
+    radial-gradient(circle at top, rgba(0,0,0,.08), rgba(0,0,0,.46));
+  pointer-events: none;
+}
+
+.appBackground span {
+  width: 20vmin;
+  height: 20vmin;
+  border-radius: 20vmin;
+  backface-visibility: hidden;
+  position: absolute;
+  animation-name: appBackgroundMove;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.appBackground span:nth-child(1) {
+  color: #b13cff;
+  top: 47%;
+  left: 18%;
+  animation-duration: 19s;
+  animation-delay: -93s;
+  transform-origin: -10vw -16vh;
+  box-shadow: 40vmin 0 5.158765737689751vmin currentColor;
+}
+.appBackground span:nth-child(2) {
+  color: #ff4fd8;
+  top: 37%;
+  left: 26%;
+  animation-duration: 61s;
+  animation-delay: -80s;
+  transform-origin: 7vw 17vh;
+  box-shadow: 40vmin 0 5.222341765380809vmin currentColor;
+}
+.appBackground span:nth-child(3) {
+  color: #4c7df7;
+  top: 80%;
+  left: 49%;
+  animation-duration: 46s;
+  animation-delay: -56s;
+  transform-origin: -13vw -12vh;
+  box-shadow: -40vmin 0 5.758795293816675vmin currentColor;
+}
+.appBackground span:nth-child(4) {
+  color: #b13cff;
+  top: 50%;
+  left: 100%;
+  animation-duration: 38s;
+  animation-delay: -38s;
+  transform-origin: 7vw 16vh;
+  box-shadow: -40vmin 0 5.28962825526152vmin currentColor;
+}
+.appBackground span:nth-child(5) {
+  color: #b13cff;
+  top: 38%;
+  left: 55%;
+  animation-duration: 33s;
+  animation-delay: -20s;
+  transform-origin: -14vw 8vh;
+  box-shadow: 40vmin 0 5.760435738328121vmin currentColor;
+}
+.appBackground span:nth-child(6) {
+  color: #4c7df7;
+  top: 69%;
+  left: 98%;
+  animation-duration: 88s;
+  animation-delay: -52s;
+  transform-origin: -21vw 3vh;
+  box-shadow: 40vmin 0 5.930745413184256vmin currentColor;
+}
+.appBackground span:nth-child(7) {
+  color: #ff4fd8;
+  top: 13%;
+  left: 12%;
+  animation-duration: 40s;
+  animation-delay: -67s;
+  transform-origin: -15vw -13vh;
+  box-shadow: 40vmin 0 5.553108994019073vmin currentColor;
+}
+.appBackground span:nth-child(8) {
+  color: #4c7df7;
+  top: 39%;
+  left: 43%;
+  animation-duration: 57s;
+  animation-delay: -56s;
+  transform-origin: 10vw -11vh;
+  box-shadow: 40vmin 0 5.707254187901346vmin currentColor;
+}
+.appBackground span:nth-child(9) {
+  color: #ff4fd8;
+  top: 90%;
+  left: 54%;
+  animation-duration: 11s;
+  animation-delay: -22s;
+  transform-origin: -6vw 12vh;
+  box-shadow: 40vmin 0 5.227212442804275vmin currentColor;
+}
+.appBackground span:nth-child(10) {
+  color: #b13cff;
+  top: 84%;
+  left: 22%;
+  animation-duration: 45s;
+  animation-delay: -61s;
+  transform-origin: 0vw -18vh;
+  box-shadow: -40vmin 0 5.382039874790029vmin currentColor;
+}
+.appBackground span:nth-child(11) {
+  color: #ff4fd8;
+  top: 5%;
+  left: 25%;
+  animation-duration: 60s;
+  animation-delay: -28s;
+  transform-origin: -6vw -19vh;
+  box-shadow: 40vmin 0 5.992330044936491vmin currentColor;
+}
+.appBackground span:nth-child(12) {
+  color: #4c7df7;
+  top: 96%;
+  left: 58%;
+  animation-duration: 83s;
+  animation-delay: -89s;
+  transform-origin: 16vw -8vh;
+  box-shadow: 40vmin 0 5.618045565048863vmin currentColor;
+}
+.appBackground span:nth-child(13) {
+  color: #b13cff;
+  top: 19%;
+  left: 74%;
+  animation-duration: 79s;
+  animation-delay: -27s;
+  transform-origin: -20vw 10vh;
+  box-shadow: 40vmin 0 5.77906050261875vmin currentColor;
+}
+.appBackground span:nth-child(14) {
+  color: #b13cff;
+  top: 4%;
+  left: 27%;
+  animation-duration: 51s;
+  animation-delay: -98s;
+  transform-origin: 4vw -21vh;
+  box-shadow: -40vmin 0 5.10032946947508vmin currentColor;
+}
+.appBackground span:nth-child(15) {
+  color: #4c7df7;
+  top: 95%;
+  left: 4%;
+  animation-duration: 90s;
+  animation-delay: -37s;
+  transform-origin: 22vw -24vh;
+  box-shadow: 40vmin 0 5.3280923046107125vmin currentColor;
+}
+.appBackground span:nth-child(16) {
+  color: #ff4fd8;
+  top: 6%;
+  left: 72%;
+  animation-duration: 13s;
+  animation-delay: -21s;
+  transform-origin: 1vw -20vh;
+  box-shadow: 40vmin 0 5.707579123037073vmin currentColor;
+}
+.appBackground span:nth-child(17) {
+  color: #4c7df7;
+  top: 87%;
+  left: 56%;
+  animation-duration: 55s;
+  animation-delay: -40s;
+  transform-origin: -2vw -8vh;
+  box-shadow: -40vmin 0 5.923595065238123vmin currentColor;
+}
+.appBackground span:nth-child(18) {
+  color: #ff4fd8;
+  top: 83%;
+  left: 60%;
+  animation-duration: 27s;
+  animation-delay: -29s;
+  transform-origin: 22vw -23vh;
+  box-shadow: 40vmin 0 5.802314186500412vmin currentColor;
+}
+.appBackground span:nth-child(19) {
+  color: #ff4fd8;
+  top: 59%;
+  left: 9%;
+  animation-duration: 15s;
+  animation-delay: -58s;
+  transform-origin: -17vw -6vh;
+  box-shadow: -40vmin 0 5.581896053037179vmin currentColor;
+}
+.appBackground span:nth-child(20) {
+  color: #ff4fd8;
+  top: 3%;
+  left: 19%;
+  animation-duration: 16s;
+  animation-delay: -32s;
+  transform-origin: 5vw 0vh;
+  box-shadow: 40vmin 0 5.19042083271207vmin currentColor;
+}
+.appBackground span:nth-child(21) {
+  color: #b13cff;
+  top: 8%;
+  left: 71%;
+  animation-duration: 77s;
+  animation-delay: -76s;
+  transform-origin: -2vw 5vh;
+  box-shadow: -40vmin 0 5.18354786019651vmin currentColor;
+}
+.appBackground span:nth-child(22) {
+  color: #b13cff;
+  top: 63%;
+  left: 50%;
+  animation-duration: 84s;
+  animation-delay: -23s;
+  transform-origin: -23vw 7vh;
+  box-shadow: -40vmin 0 5.683457811097749vmin currentColor;
+}
+.appBackground span:nth-child(23) {
+  color: #4c7df7;
+  top: 28%;
+  left: 28%;
+  animation-duration: 102s;
+  animation-delay: -11s;
+  transform-origin: 5vw -18vh;
+  box-shadow: 40vmin 0 5.037301361447615vmin currentColor;
+}
+.appBackground span:nth-child(24) {
+  color: #4c7df7;
+  top: 14%;
+  left: 63%;
+  animation-duration: 38s;
+  animation-delay: -8s;
+  transform-origin: 0vw 24vh;
+  box-shadow: -40vmin 0 5.888492542326391vmin currentColor;
+}
+.appBackground span:nth-child(25) {
+  color: #4c7df7;
+  top: 38%;
+  left: 69%;
+  animation-duration: 97s;
+  animation-delay: -12s;
+  transform-origin: 18vw -13vh;
+  box-shadow: 40vmin 0 5.297049896405469vmin currentColor;
+}
+.appBackground span:nth-child(26) {
+  color: #ff4fd8;
+  top: 51%;
+  left: 6%;
+  animation-duration: 17s;
+  animation-delay: -19s;
+  transform-origin: -24vw -7vh;
+  box-shadow: -40vmin 0 5.908711290406241vmin currentColor;
+}
+.appBackground span:nth-child(27) {
+  color: #4c7df7;
+  top: 87%;
+  left: 59%;
+  animation-duration: 65s;
+  animation-delay: -65s;
+  transform-origin: -7vw 9vh;
+  box-shadow: -40vmin 0 5.481494328001222vmin currentColor;
+}
+.appBackground span:nth-child(28) {
+  color: #4c7df7;
+  top: 19%;
+  left: 48%;
+  animation-duration: 79s;
+  animation-delay: -80s;
+  transform-origin: 1vw -10vh;
+  box-shadow: 40vmin 0 5.357869620308184vmin currentColor;
+}
+.appBackground span:nth-child(29) {
+  color: #b13cff;
+  top: 11%;
+  left: 50%;
+  animation-duration: 88s;
+  animation-delay: -72s;
+  transform-origin: -3vw -5vh;
+  box-shadow: 40vmin 0 5.573443574540316vmin currentColor;
+}
