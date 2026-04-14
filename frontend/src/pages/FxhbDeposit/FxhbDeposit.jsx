@@ -16,7 +16,7 @@ const PAYMENT_METHODS = [
     id: "bank_card",
     title: "Debit card: ",
     note: "Fast deposit confirmation for smaller top ups.",
-  }
+  },
 ];
 
 const CREDIT_ASSETS = ["NGN", "USD", "EUR", "USDT", "BTC", "ETH", "SOL", "BNB"];
@@ -32,11 +32,12 @@ function roundAmount(value, decimals = 6) {
 
 function convertFiatAmount(amount, fromCurrency, toCurrency) {
   if (fromCurrency === toCurrency) return amount;
-  const usdAmount = fromCurrency === "USD"
-    ? amount
-    : fromCurrency === "NGN"
-      ? amount * FX_RATES.NGNUSD
-      : amount * FX_RATES.EURUSD;
+  const usdAmount =
+    fromCurrency === "USD"
+      ? amount
+      : fromCurrency === "NGN"
+        ? amount * FX_RATES.NGNUSD
+        : amount * FX_RATES.EURUSD;
 
   if (toCurrency === "USD") return usdAmount;
   if (toCurrency === "NGN") return usdAmount / FX_RATES.NGNUSD;
@@ -47,7 +48,11 @@ function convertFiatAmount(amount, fromCurrency, toCurrency) {
 export default function FxhbDeposit() {
   const pageRef = useRef(null);
   const { session } = useAuth();
-  const [wallet, setWallet] = useState({ provider: "fxhb_wallet", assetCount: 0, balances: [] });
+  const [wallet, setWallet] = useState({
+    provider: "fxhb_wallet",
+    assetCount: 0,
+    balances: [],
+  });
   const [prices] = useState({
     BTC: 69050,
     ETH: 3195,
@@ -84,7 +89,9 @@ export default function FxhbDeposit() {
   }
 
   const fundingReference = useMemo(() => {
-    const shortId = String(session?.userId || "guest").slice(0, 8).toUpperCase();
+    const shortId = String(session?.userId || "guest")
+      .slice(0, 8)
+      .toUpperCase();
     return `FXHB-${shortId}-${form.asset}`;
   }, [form.asset, session]);
 
@@ -102,7 +109,10 @@ export default function FxhbDeposit() {
     if (!Number.isFinite(fiatAmount) || fiatAmount <= 0) return "0";
 
     if (["NGN", "USD", "EUR"].includes(form.asset)) {
-      return roundAmount(convertFiatAmount(fiatAmount, form.fiatCurrency, form.asset), 2);
+      return roundAmount(
+        convertFiatAmount(fiatAmount, form.fiatCurrency, form.asset),
+        2,
+      );
     }
 
     const assetPrice = prices[form.asset] || 1;
@@ -127,7 +137,9 @@ export default function FxhbDeposit() {
       await refreshWallet();
 
       const nextReceipt = {
-        method: PAYMENT_METHODS.find((item) => item.id === form.method)?.title || "Deposit",
+        method:
+          PAYMENT_METHODS.find((item) => item.id === form.method)?.title ||
+          "Deposit",
         fiatAmount: `${form.fiatCurrency} ${form.fiatAmount}`,
         creditedAmount: `${creditedAmount} ${form.asset}`,
         reference: fundingReference,
@@ -137,7 +149,10 @@ export default function FxhbDeposit() {
       setReceipt(nextReceipt);
       notify("FXHB wallet deposit created successfully.", "ok");
     } catch (error) {
-      notify(error?.message || "Could not create the FXHB wallet deposit.", "bad");
+      notify(
+        error?.message || "Could not create the FXHB wallet deposit.",
+        "bad",
+      );
     } finally {
       setBusy(false);
     }
@@ -151,7 +166,9 @@ export default function FxhbDeposit() {
             <div className="fdEyebrow">FXHB Wallet</div>
             <h1 className="fdTitle">Top Up Your FXHB Wallet</h1>
             <p className="fdSub">
-              Use your FXHB funding details to add funds to your internal wallet, generate a funding reference, and credit your balance before buying or exchanging assets.
+              Use your FXHB funding details to add funds to your internal
+              wallet, generate a funding reference, and credit your balance
+              before buying or exchanging assets.
             </p>
           </div>
           <div className="fdHeroActions">
@@ -174,7 +191,9 @@ export default function FxhbDeposit() {
                   key={method.id}
                   type="button"
                   className={`fdMethodCard pgCard ${form.method === method.id ? "active" : ""}`}
-                  onClick={() => setForm((current) => ({ ...current, method: method.id }))}
+                  onClick={() =>
+                    setForm((current) => ({ ...current, method: method.id }))
+                  }
                 >
                   <strong>{method.title}</strong>
                   <span>{method.note}</span>
@@ -188,7 +207,12 @@ export default function FxhbDeposit() {
                 <select
                   className="fdInput"
                   value={form.fiatCurrency}
-                  onChange={(e) => setForm((current) => ({ ...current, fiatCurrency: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((current) => ({
+                      ...current,
+                      fiatCurrency: e.target.value,
+                    }))
+                  }
                 >
                   <option value="NGN">NGN</option>
                   <option value="USD">USD</option>
@@ -201,7 +225,12 @@ export default function FxhbDeposit() {
                 <input
                   className="fdInput"
                   value={form.fiatAmount}
-                  onChange={(e) => setForm((current) => ({ ...current, fiatAmount: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((current) => ({
+                      ...current,
+                      fiatAmount: e.target.value,
+                    }))
+                  }
                   placeholder="5000"
                 />
               </label>
@@ -211,7 +240,12 @@ export default function FxhbDeposit() {
                 <select
                   className="fdInput"
                   value={form.asset}
-                  onChange={(e) => setForm((current) => ({ ...current, asset: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((current) => ({
+                      ...current,
+                      asset: e.target.value,
+                    }))
+                  }
                 >
                   {CREDIT_ASSETS.map((asset) => (
                     <option key={asset} value={asset}>
@@ -229,20 +263,32 @@ export default function FxhbDeposit() {
               </div>
               <div className="fdSummaryRow">
                 <span>Estimated credit</span>
-                <strong>{creditedAmount} {form.asset}</strong>
+                <strong>
+                  {creditedAmount} {form.asset}
+                </strong>
               </div>
               <div className="fdSummaryRow">
                 <span>Deposit route</span>
-                <strong>{PAYMENT_METHODS.find((item) => item.id === form.method)?.title}</strong>
+                <strong>
+                  {
+                    PAYMENT_METHODS.find((item) => item.id === form.method)
+                      ?.title
+                  }
+                </strong>
               </div>
             </div>
 
             <div className="fdInlineNote">
-              FXHB uses your funding reference to match incoming money to your wallet before the
-              selected asset is credited.
+              FXHB uses your funding reference to match incoming money to your
+              wallet before the selected asset is credited.
             </div>
 
-            <button className="fdBtn fdBtn--primary" type="button" onClick={submitDeposit} disabled={busy}>
+            <button
+              className="fdBtn fdBtn--primary"
+              type="button"
+              onClick={submitDeposit}
+              disabled={busy}
+            >
               {busy ? "Processing Payment..." : "Confirm Payment"}
             </button>
           </article>
@@ -278,9 +324,16 @@ export default function FxhbDeposit() {
               </div>
 
               <div className="fdChecklist">
-                <div className="fdCheckItem">Use the generated FXHB funding reference exactly as shown.</div>
-                <div className="fdCheckItem">Choose the asset you want credited before sending funds.</div>
-                <div className="fdCheckItem">After funding, use Wallet Services to exchange or buy on-platform.</div>
+                <div className="fdCheckItem">
+                  Use the generated FXHB funding reference exactly as shown.
+                </div>
+                <div className="fdCheckItem">
+                  Choose the asset you want credited before sending funds.
+                </div>
+                <div className="fdCheckItem">
+                  After funding, use Wallet Services to exchange or buy
+                  on-platform.
+                </div>
               </div>
             </article>
 
@@ -291,22 +344,27 @@ export default function FxhbDeposit() {
               </div>
 
               <div className="fdBalances">
-                {wallet.balances.length ? wallet.balances.map((item) => (
-                  <div className="fdBalanceRow pgCard" key={item.asset}>
-                    <div>
-                      <strong>{item.asset}</strong>
-                      <span>Available</span>
+                {wallet.balances.length ? (
+                  wallet.balances.map((item) => (
+                    <div className="fdBalanceRow pgCard" key={item.asset}>
+                      <div>
+                        <strong>{item.asset}</strong>
+                        <span>Available</span>
+                      </div>
+                      <strong>{item.balance}</strong>
                     </div>
-                    <strong>{item.balance}</strong>
-                  </div>
-                )) : (
+                  ))
+                ) : (
                   <div className="fdEmpty">No FXHB wallet balances yet.</div>
                 )}
               </div>
             </article>
 
             {receipt ? (
-              <article className="tvPanel fdPanel fdPanel--success pgCard" data-premium-card>
+              <article
+                className="tvPanel fdPanel fdPanel--success pgCard"
+                data-premium-card
+              >
                 <div className="tvPanelTop">
                   <h3 className="tvPanelTitle">Deposit created</h3>
                   <span className="tvHint">Success</span>
@@ -339,7 +397,9 @@ export default function FxhbDeposit() {
           </aside>
         </section>
 
-        {toast ? <div className={`fdToast ${toast.kind}`}>{toast.message}</div> : null}
+        {toast ? (
+          <div className={`fdToast ${toast.kind}`}>{toast.message}</div>
+        ) : null}
       </main>
     </div>
   );

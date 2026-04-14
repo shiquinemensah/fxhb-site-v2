@@ -661,16 +661,16 @@ export default function DashboardNav() {
           </NavLink>
           {isOwner ? (
             <>
-              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard/signals">
+              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard">
                 Signals CMS
               </NavLink>
-              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard/news">
+              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard">
                 News & Videos
               </NavLink>
-              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard/content">
+              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard">
                 Blogs & Media
               </NavLink>
-              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard/learning">
+              <NavLink onClick={() => setDrawerOpen(false)} to="/owner/dashboard">
                 Courses & Files
               </NavLink>
             </>
@@ -710,7 +710,7 @@ export default function DashboardNav() {
             </span>
             <div>
               <div className="dashDrawerName">{userName}</div>
-              <div className="dashDrawerMeta">{isOwner ? "Owner account" : isPremium ? "Premium member" : "Basic member"}</div>
+              <div className="dashDrawerMeta">{isOwner ? "FXHB account" : isPremium ? "Premium member" : "Basic member"}</div>
             </div>
           </div>
 
