@@ -1,0 +1,29 @@
+.trChart{
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.10);
+  overflow: hidden;
+}
+
+.trSvg{
+  width: 100%;
+  height: 360px;
+  display:block;
+}
+
+.trAxisText{
+  font-size: 12px;
+  font-weight: 900;
+  fill: rgba(237,235,255,.55);
+}
+
+.trBubble{
+  font-size: 12px;
+  font-weight: 1100;
+  fill: rgba(237,235,255,.92);
+}
+
+@media (max-width: 780px){
+  .trSvg{ height: 280px; }
+}

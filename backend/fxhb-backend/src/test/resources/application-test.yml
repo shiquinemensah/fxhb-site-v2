@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:fxhbtest;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  crypto:
+    secret: "test-crypto-secret-for-context-loads"
+  jwt:
+    secret: "test-jwt-secret-with-at-least-sixty-four-characters-for-context"
+  security:
+    allowed-origins: http://localhost:5173
+  wallet:
+    exchange:
+      maxUsdEquivalent: 25000
+  market:
+    fx-rates:
+      gbp-usd: 1.28
+      eur-usd: 1.09

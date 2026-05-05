@@ -1,0 +1,415 @@
+/* Trading page layout */
+.tvMain--trading{
+  grid-template-columns: 300px 1fr 360px;
+  align-items: start;
+}
+
+.tvCol--leftRail,
+.tvCol--rightRail{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tvCol--center{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* tighter card variant */
+.tvCard--tight{
+  padding: 12px;
+}
+
+.tvCardHead{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Watchlist */
+.trWatch{
+  display: grid;
+  gap: 10px;
+}
+
+.trWatchRow{
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  border-radius: 16px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: .18s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trWatchRow:hover{
+  background: rgba(255,255,255,.07);
+  transform: translateY(-1px);
+}
+
+.trWatchRow.active{
+  border-color: rgba(170,150,255,.25);
+  background: rgba(120,90,255,.10);
+}
+
+.trWatchLeft{
+  display:grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trSym{
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.trType{
+  opacity: .7;
+  font-weight: 850;
+  font-size: 12px;
+}
+
+.trWatchRight{
+  display:grid;
+  gap: 2px;
+  text-align: right;
+}
+
+.trPx{
+  font-weight: 1100;
+}
+
+.trChg{
+  font-weight: 950;
+  font-size: 12px;
+  opacity: .9;
+}
+
+/* Account mini rows */
+.trMini{
+  display:grid;
+  gap: 10px;
+}
+
+.trMiniRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 900;
+  opacity: .95;
+}
+
+/* Chart header row */
+.trHeader{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.trSub{
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .72;
+}
+
+.trHeaderRight{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.trQuote{
+  text-align:right;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+}
+
+.trQuoteLabel{
+  font-size: 11px;
+  font-weight: 900;
+  opacity: .75;
+}
+
+.trQuoteValue{
+  font-size: 14px;
+  font-weight: 1100;
+}
+
+.trTF{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+}
+
+.trTFBtn{
+  border: none;
+  background: transparent;
+  color: rgba(237,235,255,.75);
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.trTFBtn:hover{
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.95);
+}
+
+.trTFBtn.active{
+  background: rgba(255,255,255,.10);
+  color: rgba(237,235,255,.98);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* Positions table */
+.trTable .tvTr{
+  grid-template-columns: 1.2fr .6fr .6fr .9fr .9fr .8fr .6fr;
+}
+
+.trActionsCell{
+  display:flex;
+  justify-content: flex-end;
+}
+
+.trSmallBtn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-weight: 950;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.trSmallBtn:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.trEmpty{
+  padding: 14px;
+  opacity: .75;
+  font-weight: 900;
+}
+
+.trDivider{
+  height: 1px;
+  background: rgba(255,255,255,.10);
+  margin: 12px 0;
+}
+
+.trClosed{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 1000;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  opacity: .9;
+}
+
+/* Order ticket */
+.trTicket{
+  display:grid;
+  gap: 12px;
+}
+
+.trSide{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.trSideBtn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.trSideBtn.buy.active{
+  border-color: rgba(160,255,210,.25);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+
+.trSideBtn.sell.active{
+  border-color: rgba(255,170,170,.25);
+  background: rgba(255,170,170,.10);
+  color: rgba(255,170,170,.98);
+}
+
+.trField{
+  display:grid;
+  gap: 8px;
+}
+
+.trLabel{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .8;
+}
+
+.trInput{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  outline: none;
+  font-weight: 900;
+}
+
+.trInput::placeholder{ color: rgba(237,235,255,.55); }
+
+.trGrid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.trPills{
+  display:flex;
+  gap: 8px;
+}
+
+.trPill{
+  flex: 1;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.82);
+  border-radius: 14px;
+  padding: 10px;
+  font-weight: 1000;
+  cursor:pointer;
+  transition: .18s ease;
+}
+
+.trPill.active{
+  background: rgba(255,255,255,.10);
+  color: rgba(237,235,255,.98);
+  border-color: rgba(255,255,255,.14);
+}
+
+.trHelp{
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .7;
+}
+
+.trPlace{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+}
+
+.trPlace.buy{
+  border-color: rgba(160,255,210,.25);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+
+.trPlace.sell{
+  border-color: rgba(255,170,170,.25);
+  background: rgba(255,170,170,.10);
+  color: rgba(255,170,170,.98);
+}
+
+.trPlace:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.trRisk{
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.trRiskRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  opacity: .9;
+}
+
+/* Toast */
+.trToast{
+  position: sticky;
+  top: 86px;
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1000;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.30);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+}
+
+.trToast.ok{
+  border-color: rgba(160,255,210,.22);
+}
+
+.trToast.bad{
+  border-color: rgba(255,170,170,.22);
+}
+
+/* Responsive */
+@media (max-width: 1180px){
+  .tvMain--trading{
+    grid-template-columns: 1fr;
+  }
+  .tvCol--leftRail,
+  .tvCol--rightRail{
+    order: 2;
+  }
+  .tvCol--center{
+    order: 1;
+  }
+}

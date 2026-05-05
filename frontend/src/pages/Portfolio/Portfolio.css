@@ -1,0 +1,239 @@
+.tvMain--portfolio{
+  grid-template-columns: 360px 1fr 320px;
+  align-items: start;
+}
+
+.tvCol--leftRail,
+.tvCol--rightRail{
+  display:flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tvCol--center{
+  min-width: 0;
+  display:flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* tight card */
+.tvCard--tight{ padding: 12px; }
+
+.tvCardHead{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* stat cards inside left summary */
+.pfCards{
+  display:grid;
+  gap: 10px;
+}
+
+.pfStat{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.14);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.pfStat--earned{
+  border-color: rgba(160,255,210,.16);
+  background: rgba(160,255,210,.06);
+}
+
+.pfLabel{
+  font-weight: 950;
+  opacity: .78;
+  font-size: 12px;
+}
+
+.pfValue{
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 1100;
+  letter-spacing: .01em;
+}
+
+.pfDelta{
+  margin-top: 8px;
+  font-weight: 950;
+  font-size: 12px;
+  opacity: .92;
+}
+
+.pfDelta.up{ color: rgba(160,255,210,.98); }
+.pfDelta.down{ color: rgba(255,170,170,.98); }
+.pfMuted{ opacity: .75; }
+
+.pfActions{ margin-top: 10px; }
+
+.pfBtn{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1000;
+  cursor:pointer;
+  transition: .18s ease;
+}
+.pfBtn:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+
+.pfField{ display:grid; gap: 8px; }
+
+.pfLabel2{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .8;
+}
+
+.pfInput{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  outline: none;
+  font-weight: 900;
+}
+.pfInput::placeholder{ color: rgba(237,235,255,.55); }
+
+.pfPrimary{
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+}
+
+.pfPrimary.deposit{
+  border-color: rgba(160,255,210,.25);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+.pfPrimary:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+
+.pfHintText{
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .75;
+}
+
+/* chart subtitle */
+.pfSub{
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 850;
+  opacity: .72;
+}
+
+/* holdings table */
+.pfTable .tvTr{
+  grid-template-columns: 1.2fr .7fr .9fr .9fr .9fr .7fr .9fr;
+}
+
+.pfFoot{
+  margin-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+  display:grid;
+  gap: 10px;
+}
+
+.pfFootRow{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  opacity: .9;
+}
+.pfFootRow.strong{
+  opacity: 1;
+  font-weight: 1100;
+}
+
+/* allocation */
+.pfAlloc{
+  display:grid;
+  gap: 12px;
+}
+
+.pfAllocRow{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.pfAllocTop{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 1000;
+}
+
+.pfAllocSym{ opacity: .95; }
+.pfAllocPct{ opacity: .75; }
+
+.pfBar{
+  height: 10px;
+  border-radius: 999px;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  overflow:hidden;
+}
+
+.pfBarFill{
+  display:block;
+  height: 100%;
+  width: 0%;
+  background: rgba(170,150,255,.95);
+  box-shadow: 0 0 16px rgba(170,150,255,.35);
+  border-radius: 999px;
+}
+
+/* toast */
+.pfToast{
+  position: sticky;
+  top: 86px;
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 1000;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.30);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+}
+
+.pfToast.ok{ border-color: rgba(160,255,210,.22); }
+.pfToast.bad{ border-color: rgba(255,170,170,.22); }
+
+/* responsive */
+@media (max-width: 1180px){
+  .tvMain--portfolio{
+    grid-template-columns: 1fr;
+  }
+  .tvCol--leftRail,
+  .tvCol--rightRail{
+    order: 2;
+  }
+  .tvCol--center{
+    order: 1;
+  }
+}

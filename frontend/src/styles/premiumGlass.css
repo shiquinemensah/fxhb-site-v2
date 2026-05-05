@@ -1,0 +1,87 @@
+.pgShell{
+  position: relative;
+}
+
+.pgHero,
+.pgCard{
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(122 93 195 / 64%);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)),
+    radial-gradient(circle at top right, rgba(120,90,255,.18), transparent 38%),
+    rgba(9, 12, 23, .72);
+  box-shadow:
+    0 18px 60px rgba(0,0,0,.26),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  isolation: isolate;
+  padding: 20px;
+  border-radius: 20px;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    border-color .28s ease,
+    box-shadow .28s ease,
+    background .28s ease;
+}
+
+.pgHero::before,
+.pgCard::before{
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    linear-gradient(115deg,
+      transparent 18%,
+      rgba(255,255,255,.03) 38%,
+      rgba(255,255,255,.18) 50%,
+      rgba(120,90,255,.12) 54%,
+      transparent 74%);
+  transform: translateX(-35%) rotate(10deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .75s ease, opacity .42s ease;
+}
+
+.pgHero:hover,
+.pgCard:hover{
+  transform: translateY(-4px) scale(1.012);
+  border-color: rgba(170,150,255,.3);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.04)),
+    radial-gradient(circle at top right, rgba(120,90,255,.26), transparent 42%),
+    rgba(9, 12, 23, .78);
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.32),
+    0 0 0 1px rgba(170,150,255,.08),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.pgHero:hover::before,
+.pgCard:hover::before{
+  transform: translateX(26%) rotate(10deg);
+  opacity: .82;
+}
+
+.pgFocus{
+  animation: pgFocusPulse 1.45s ease;
+}
+
+@keyframes pgFocusPulse{
+  0%{
+    box-shadow:
+      0 0 0 0 rgba(170,150,255,.44),
+      0 18px 60px rgba(0,0,0,.26);
+  }
+  35%{
+    box-shadow:
+      0 0 0 12px rgba(170,150,255,0),
+      0 0 40px rgba(170,150,255,.26),
+      0 24px 80px rgba(0,0,0,.32);
+  }
+  100%{
+    box-shadow:
+      0 0 0 0 rgba(170,150,255,0),
+      0 18px 60px rgba(0,0,0,.26);
+  }
+}

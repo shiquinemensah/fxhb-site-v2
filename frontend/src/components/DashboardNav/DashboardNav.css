@@ -1,0 +1,939 @@
+/* ---------- Dashboard Nav (signed-in) ---------- */
+
+.dashNav {
+    position: sticky;
+    top: 0;
+    height: 100px;
+    padding-bottom: 10px;
+    z-index: 60;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    background: rgba(6,8,16,.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    justify-content: center ;
+}
+
+.dashNav-inner{
+  height: 64px;
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, .9fr) minmax(280px, 560px) minmax(420px, 1.2fr);
+  align-items: center;
+  gap: 12px;
+}
+
+/* shrink on scroll */
+.dashNav.scrolled .dashNav-inner{ height: 56px; }
+.dashNav.scrolled .dashBrand-logo{ height: 22px; }
+.dashNav.scrolled .dashBrand-text{ font-size: 12px; opacity: .9; }
+
+/* LEFT */
+.dashNav-left{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashBurger{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  cursor: pointer;
+
+  display: grid;
+  place-content: center;
+  gap: 5px;
+
+  transition: .18s ease;
+}
+
+.dashBurger:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.dashBurger span{
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: rgba(237,235,255,.92);
+  border-radius: 999px;
+  opacity: .9;
+}
+
+.dashBrand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.dashBrand-logo{
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+
+  filter: invert(1) drop-shadow(0 0 10px rgba(120, 90, 255, 0.35));
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.dashBrand:hover .dashBrand-logo{
+  transform: scale(1.05);
+  filter: invert(1) drop-shadow(0 0 16px rgba(120, 90, 255, 0.6));
+}
+
+.dashBrand-text{
+  font-weight: 1100;
+  letter-spacing: .08em;
+  font-size: 13px;
+  color: rgba(237,235,255,.92);
+  white-space: nowrap;
+}
+
+.dashTabs{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  flex-wrap: wrap;
+}
+
+.dashTab{
+  text-decoration: none;
+  color: rgba(237,235,255,.75);
+  font-weight: 950;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition: .18s ease;
+}
+
+.dashTab:hover{
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.95);
+}
+
+.dashTab.active{
+  background: rgba(255,255,255,.10);
+  color: rgba(237,235,255,.98);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* CENTER */
+.dashNav-center{
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.dashSearch{
+  width: 100%;
+  max-width: 560px;
+  min-width: 280px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: 999px;
+
+  padding: 10px 12px;
+  position: relative;
+  isolation: isolate;
+}
+
+.dashIcon{
+  width: 18px;
+  height: 18px;
+  opacity: .85;
+}
+
+.dashSearchInput{
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgba(237,235,255,.92);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.dashSearchInput::placeholder{
+  color: rgba(237,235,255,.55);
+  font-weight: 300;
+}
+
+.dashKbd{
+  font-weight: 1000;
+  font-size: 12px;
+  opacity: .75;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.12);
+  padding: 6px 10px;
+  border-radius: 999px;
+  user-select: none;
+}
+
+.dashSearchResults{
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    linear-gradient(180deg, rgba(18, 20, 40, .94), rgba(10, 12, 24, .94)),
+    rgba(8, 10, 20, .92);
+  backdrop-filter: blur(24px) saturate(140%);
+  box-shadow:
+    0 22px 60px rgba(0,0,0,.42),
+    0 0 0 1px rgba(255,255,255,.04) inset;
+}
+
+.dashSearchResult{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  color: rgba(237,235,255,.94);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
+}
+
+.dashSearchResult:hover{
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(177,60,255,.34);
+  background:
+    linear-gradient(135deg, rgba(76,125,247,.16), rgba(255,79,216,.10)),
+    rgba(255,255,255,.06);
+  box-shadow: 0 18px 36px rgba(8,10,20,.35);
+}
+
+.dashSearchResult strong{
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .01em;
+}
+
+.dashSearchResult span{
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: rgba(237,235,255,.66);
+  font-weight: 800;
+}
+
+.dashSearchResultMeta{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dashSearchResultMeta span{
+  margin-top: 0;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.84);
+  text-transform: capitalize;
+  letter-spacing: .04em;
+}
+
+.dashSearchEmpty{
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  color: rgba(237,235,255,.72);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* RIGHT */
+.dashNav-right{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.dashSelectWrap{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  flex: 0 1 290px;
+  min-width: 220px;
+}
+
+.dashSelectLabel{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .8;
+  white-space: nowrap;
+}
+
+.dashSelectShell{
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.dashSelect{
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgba(237,235,255,.92);
+  font-weight: 950;
+  cursor: pointer;
+  padding-right: 24px;
+  min-width: 0;
+  appearance: none;
+}
+
+.dashSelect option{
+  background: #0b1020;
+  color: rgba(237,235,255,.95);
+}
+
+.dashSelectIcon{
+  position: absolute;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  color: rgba(237,235,255,.62);
+  pointer-events: none;
+}
+
+.dashIconBtn{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+
+  cursor: pointer;
+  transition: .18s ease;
+
+  display: grid;
+  place-items: center;
+
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.dashIconBtn:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.dashIconBtn.is-active{
+  background: linear-gradient(135deg, rgba(76,125,247,.20), rgba(177,60,255,.18));
+  border-color: rgba(177,60,255,.28);
+  box-shadow: 0 14px 32px rgba(10,12,24,.28);
+}
+
+.dashDot{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(160,255,210,.95);
+  box-shadow: 0 0 12px rgba(160,255,210,.45);
+}
+
+.dashSvgIcon{
+  width: 19px;
+  height: 19px;
+}
+
+.dashUserMenu{
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.dashUserTrigger{
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dashUserTrigger:hover .dashAvatar,
+.dashUserMenu:focus-within .dashAvatar{
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(0,0,0,.28);
+}
+
+.dashAvatar{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+
+  display: grid;
+  place-items: center;
+
+  color: rgba(237,235,255,.96);
+  background: radial-gradient(120px 80px at 30% 20%, rgba(76,125,255,.35), rgba(177,60,255,.18));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 14px 30px rgba(0,0,0,.25);
+  transition: transform .18s ease, box-shadow .18s ease;
+  overflow: hidden;
+}
+
+.dashAvatarImg{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dashUserDropdown{
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 220px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    linear-gradient(180deg, rgba(18, 20, 40, .96), rgba(10, 12, 24, .96)),
+    rgba(8, 10, 20, .92);
+  backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 22px 60px rgba(0,0,0,.42);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 30;
+}
+
+.dashUserMenu:hover .dashUserDropdown,
+.dashUserMenu:focus-within .dashUserDropdown{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dashUserDropdownHead{
+  padding: 4px 4px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 8px;
+}
+
+.dashUserDropdownHead strong{
+  display: block;
+  font-size: 14px;
+  font-weight: 1000;
+  color: rgba(237,235,255,.94);
+}
+
+.dashUserDropdownHead span{
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(237,235,255,.58);
+}
+
+.dashUserDropdownItem{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(237,235,255,.88);
+  font-size: 13px;
+  font-weight: 950;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease, color .18s ease;
+}
+
+.dashUserDropdownItem:hover{
+  background: rgba(255,255,255,.07);
+  transform: translateY(-1px);
+}
+
+.dashUserDropdownItem--danger{
+  color: rgba(255,170,170,.96);
+}
+
+.dashBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 1000;
+  cursor: pointer;
+  transition: .18s ease;
+  white-space: normal;
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.dashBtn:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.dashBtn--full{
+  width: 100%;
+  flex: 1 1 0;
+}
+
+.dashBtnIcon{
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+/* Drawer */
+.dashDrawerOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  border: none;
+}
+
+.dashDrawerOverlay.open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dashDrawer{
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+
+  height: 100vh;
+  width: min(340px, 86vw);
+
+  transform: translateX(-110%);
+  transition: transform .22s ease;
+
+  border-right: 1px solid rgba(255,255,255,.10);
+  background: rgba(6,8,16,.90);
+  backdrop-filter: blur(18px) saturate(140%);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.dashDrawer.open{
+  transform: translateX(0);
+}
+
+.dashAlerts{
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 82;
+  height: 100vh;
+  width: min(420px, 92vw);
+  transform: translateX(110%);
+  transition: transform .24s ease;
+  border-left: 1px solid rgba(255,255,255,.10);
+  background:
+    linear-gradient(180deg, rgba(8, 10, 22, .94), rgba(6, 8, 16, .96));
+  backdrop-filter: blur(18px) saturate(145%);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -28px 0 80px rgba(0,0,0,.34);
+}
+
+.dashAlerts.open{
+  transform: translateX(0);
+}
+
+.dashAlertsSub{
+  margin-top: 4px;
+  color: rgba(237,235,255,.62);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dashAlertsBody{
+  padding: 16px 14px 18px;
+  overflow-y: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.dashAlertsSection{
+  display: grid;
+  gap: 12px;
+}
+
+.dashAlertsHeading{
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(237,235,255,.68);
+}
+
+.dashAlertsList{
+  display: grid;
+  gap: 10px;
+}
+
+.dashAlertCard{
+  width: 100%;
+  text-align: left;
+  padding: 14px 14px 13px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background:
+    linear-gradient(135deg, rgba(76,125,247,.12), rgba(255,79,216,.08)),
+    rgba(255,255,255,.04);
+  color: rgba(237,235,255,.94);
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    background .2s ease,
+    opacity .2s ease;
+}
+
+.dashAlertCard:hover{
+  transform: translateY(-2px);
+  border-color: rgba(177,60,255,.30);
+  background:
+    linear-gradient(135deg, rgba(76,125,247,.18), rgba(255,79,216,.12)),
+    rgba(255,255,255,.06);
+}
+
+.dashAlertCard.is-locked{
+  opacity: .74;
+}
+
+.dashAlertCardTop{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashAlertCardTop strong{
+  font-size: 14px;
+  font-weight: 950;
+  line-height: 1.35;
+}
+
+.dashAlertCardTop span{
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.72);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.dashAlertCard p{
+  margin: 10px 0 0;
+  color: rgba(237,235,255,.70);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.dashAlertCard small{
+  display: block;
+  margin-top: 10px;
+  color: rgba(237,235,255,.50);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.dashAlertsEmpty{
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: rgba(237,235,255,.66);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.dashDrawerTop{
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.dashDrawerTitle{
+  font-weight: 1100;
+  letter-spacing: .02em;
+}
+
+.dashDrawerLinks{
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.dashDrawerLinks a{
+  text-decoration: none;
+  color: rgba(237,235,255,.85);
+  font-weight: 950;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.05);
+  transition: .18s ease;
+}
+
+.dashDrawerLinks a:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.dashDrawerLinks a.active{
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.14);
+  color: rgba(237,235,255,.98);
+}
+
+.dashDrawerFooter{
+  margin-top: auto;
+  padding: 14px;
+  border-top: 1px solid rgba(255,255,255,.10);
+  display: grid;
+  gap: 12px;
+}
+
+.dashDrawerUser{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashDrawerName{
+  font-weight: 1100;
+}
+
+.dashDrawerMeta{
+  opacity: .7;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+@media (max-width: 1320px){
+  .dashNav-inner{
+    grid-template-columns: minmax(140px, .8fr) minmax(240px, 1fr) minmax(360px, 1.1fr);
+  }
+}
+
+@media (max-width: 1140px){
+  .dashNav{
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .dashNav-inner{
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashNav-left,
+  .dashNav-center,
+  .dashNav-right{
+    width: 100%;
+  }
+
+  .dashNav-right{
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .dashSearch{
+    max-width: none;
+  }
+}
+
+.dashModalOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0,0,0,.55);
+  display:grid;
+  place-items:center;
+  padding: 20px;
+}
+
+.dashModal{
+  width: min(460px, 100%);
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(6,8,16,.94);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 22px;
+  overflow:hidden;
+}
+
+.dashModalBody{
+  padding: 14px;
+  display:grid;
+  gap: 14px;
+}
+
+.dashConnectForm{
+  display: grid;
+  gap: 10px;
+}
+
+.dashField{
+  display: grid;
+  gap: 6px;
+}
+
+.dashField span{
+  font-size: 12px;
+  font-weight: 950;
+  opacity: .78;
+}
+
+.dashFieldInput{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.12);
+  color: rgba(237,235,255,.92);
+  outline: none;
+  font-weight: 900;
+}
+
+.dashFieldHint{
+  font-size: 12px;
+  font-weight: 300;
+  opacity: .76;
+  line-height: 1.4;
+}
+
+.dashFieldError{
+  border: 1px solid rgba(255,170,170,.18);
+  background: rgba(255,170,170,.08);
+  color: rgba(255,170,170,.98);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dashModalActions{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dashModalActions .dashBtn{
+  flex: 1 1 180px;
+  min-height: 46px;
+}
+
+@media (max-width: 560px){
+  .dashModalActions{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashModalActions .dashBtn{
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+.dashToast{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 96;
+  border: 1px solid rgba(160,255,210,.20);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 1000;
+  box-shadow: 0 18px 60px rgba(0,0,0,.24);
+}
+
+@media (max-width: 1100px){
+  .dashTabs{ display: none; }
+  .dashSelectWrap{ display: none; }
+}
+
+@media (max-width: 780px){
+  .dashNav-inner{
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashNav-center{ display: none; }
+}

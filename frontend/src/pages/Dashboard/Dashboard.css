@@ -1,0 +1,704 @@
+.tvMain--dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.accountHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.accountHeroCopy h1 {
+  margin: 8px 0 0;
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 1100;
+  letter-spacing: 0.01em;
+}
+
+.accountHeroCopy p {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  font-weight: 300;
+  line-height: 1.5;
+  opacity: 0.76;
+}
+
+.accountHeroSlider {
+  margin-top: 12px;
+  max-width: 62ch;
+  min-height: 94px;
+  display: grid;
+  align-content: start;
+}
+
+.accountHeroSlide {
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.5;
+  opacity: 0.76;
+}
+
+.accountHeroDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.accountHeroDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: 0.24s ease;
+}
+
+.accountHeroDot.is-active {
+  width: 28px;
+  background: linear-gradient(90deg, rgba(76, 125, 255, 0.92), rgba(177, 60, 255, 0.92));
+  border-color: rgba(170, 150, 255, 0.34);
+  box-shadow: 0 0 18px rgba(140, 110, 255, 0.24);
+}
+
+.accountEyebrow,
+.accountSectionTag,
+.accountStatLabel,
+.accountIdentityLabel,
+.subscriptionMeta span,
+.tradeRouteAction,
+.topUpSummary span,
+.topUpConversion span {
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.accountHeroActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.accountBtn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(237, 235, 255, 0.92);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 1000;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.accountBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.accountBtn--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.accountBtn--primary {
+  border-color: rgba(160, 255, 210, 0.22);
+  background: rgba(160, 255, 210, 0.1);
+  color: rgba(160, 255, 210, 0.98);
+}
+
+.topUpConversion.pgCard {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+a.accountBtn.accountBtn--small.accountBtn--link {
+  margin-top: 10px;
+}
+
+a.accountBtn.accountBtn--primary.accountBtn--link {
+  margin-top: 10px;
+}
+
+.accountBtn--ghost {
+  border-color: rgba(170, 150, 255, 0.2);
+  background: rgba(120, 90, 255, 0.1);
+  color: rgba(170, 150, 255, 0.98);
+  margin-top: 10px;
+}
+
+.accountBtn--small {
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.accountIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.accountIdentityBody {
+    text-align: center;
+}
+
+.accountAvatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 150px;
+    display: flex;
+    align-items: center;
+    font-size: 50px;
+    justify-content: center;
+    font-weight: 1100;
+    color: rgba(237, 235, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: radial-gradient(
+    120px 80px at 30% 20%,
+    rgba(76, 125, 255, 0.35),
+    rgba(177, 60, 255, 0.18)
+  );
+    box-shadow: -1px 0px 30px rgb(255 255 255 / 25%);
+    overflow: hidden;
+}
+
+.accountAvatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.accountIdentityValue {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 1100;
+}
+
+.accountIdentityLabel {
+    margin-top: 10px;
+}
+
+.accountIdentityMeta {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.72;
+  word-break: break-all;
+}
+
+.accountConnectionBlock {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.accountConnectionStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.accountConnectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.accountConnectionTag--connected {
+  border-color: rgba(80, 235, 142, 0.35);
+  background: rgba(80, 235, 142, 0.12);
+  color: rgba(172, 255, 204, 0.98);
+}
+
+.accountConnectionTag--disconnected {
+  border-color: rgba(255, 100, 120, 0.28);
+  background: rgba(255, 100, 120, 0.09);
+  color: rgba(255, 175, 186, 0.96);
+}
+
+.accountConnectionDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.accountConnectionLine {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  opacity: 0.82;
+}
+
+.accountConnectionMeta {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.accountStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.accountStatCard {
+  padding: 14px;
+  border-radius: 20px;
+  min-height: 130px;
+  display: grid;
+  gap: 8px;
+}
+
+.accountStatCard strong {
+  font-size: 24px;
+  font-weight: 1100;
+  letter-spacing: 0.01em;
+}
+
+.accountStatCard small {
+  font-weight: 400;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.accountStatCard--premium {
+  border-color: rgba(255, 215, 110, 0.34);
+  background:
+    linear-gradient(135deg, rgba(255, 215, 110, 0.18), rgba(184, 134, 11, 0.1)),
+    rgba(36, 24, 4, 0.42);
+  box-shadow:
+    0 18px 46px rgba(20, 14, 4, 0.24),
+    inset 0 1px 0 rgba(255, 235, 170, 0.14);
+}
+
+.accountStatCard--premium .accountStatLabel,
+.accountStatCard--premium small {
+  color: rgba(255, 236, 178, 0.84);
+  opacity: 1;
+}
+
+.accountStatCard--premium strong {
+  color: rgba(255, 231, 160, 0.98);
+  text-shadow: 0 0 22px rgba(255, 215, 110, 0.16);
+}
+
+.accountStatCard--basic {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.accountStatCard--expiry {
+  border-color: rgba(255, 210, 120, 0.16);
+  background: rgba(255, 210, 120, 0.07);
+}
+
+.accountStatCard--services {
+  border-color: rgb(39, 198, 226);
+  background: rgba(45, 219, 222, 0.376);
+}
+
+.accountStatCard--wallet {
+  border-color: rgba(24, 215, 36, 0.844);
+  background: rgba(56, 224, 81, 0.354);
+}
+
+.accountGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+  gap: 16px;
+}
+
+.accountMainColumn,
+.accountSideColumn {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.accountPanel {
+  padding: 14px;
+  border-radius: 22px;
+}
+
+.accountPanelHead {
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.accountPanelHead h2 {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 1100;
+}
+
+.accountStatusPill,
+.subscriptionTier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 1000;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.accountStatusPill--live {
+  border-color: rgba(160, 255, 210, 0.22);
+  background: rgba(160, 255, 210, 0.1);
+  color: rgba(160, 255, 210, 0.98);
+}
+
+.subscriptionTier--premium {
+  border-color: rgba(255, 215, 110, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 226, 144, 0.22),
+    rgba(184, 134, 11, 0.18)
+  );
+  color: rgba(255, 236, 178, 0.98);
+  box-shadow:
+    0 10px 26px rgba(62, 40, 4, 0.22),
+    inset 0 1px 0 rgba(255, 242, 199, 0.24);
+}
+
+.subscriptionTier--basic {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(237, 235, 255, 0.92);
+}
+
+.subscriptionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.subscriptionCard {
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.subscriptionCard--premium {
+  border-color: #ffff006b;
+  color: rgba(255, 231, 160, 0.98);
+  background:
+    linear-gradient(135deg, rgba(255, 215, 110, 0.18), rgba(184, 134, 11, 0.1)),
+    rgba(36, 24, 4, 0.42);
+}
+
+.subscriptionCard--basic {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.subscriptionTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.subscriptionTop h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 1100;
+}
+
+.subscriptionTop p {
+  margin: 8px 0 0;
+  font-weight: 300;
+  opacity: 0.74;
+  line-height: 1.45;
+}
+
+.subscriptionMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.subscriptionMeta div,
+.serviceRow,
+.assetRow,
+.tradeRouteCard,
+.topUpSummary div,
+.topUpConversion,
+.topUpStep {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+}
+
+.subscriptionMeta div {
+  padding: 12px;
+}
+
+.subscriptionMeta strong {
+  display: block;
+  margin-top: 6px;
+  font-weight: 1100;
+}
+
+.serviceList,
+.assetList,
+.accessList,
+.tradeRouteGrid,
+.topUpSteps {
+  display: grid;
+  gap: 10px;
+}
+
+.walletBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.walletBlock + .walletBlock {
+  margin-top: 14px;
+}
+
+.walletBlockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.walletBlockHead strong {
+  font-size: 14px;
+  font-weight: 1100;
+}
+
+.walletBlockHead span {
+  font-size: 12px;
+  font-weight: 900;
+  opacity: 0.72;
+}
+
+.serviceRow,
+.assetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+
+.serviceRow span,
+.assetRow span,
+.tradeRouteCard p,
+.topUpConversion p {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 300;
+  opacity: 0.74;
+}
+
+.serviceRow strong,
+.assetRow strong,
+.tradeRouteCard strong {
+  font-weight: 1100;
+}
+
+.serviceRowRight,
+.assetRowRight {
+  text-align: right;
+}
+
+.assetEmpty {
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.assetEmpty strong {
+  display: block;
+  font-weight: 1100;
+}
+
+.assetEmpty span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.74;
+}
+
+.tradeRouteGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tradeRouteCard {
+  padding: 12px;
+}
+
+.tradeRouteAction {
+  color: rgba(160, 255, 210, 0.95);
+  opacity: 1;
+}
+
+.tradeRouteCard:nth-child(2) .tradeRouteAction {
+  color: rgba(255, 170, 170, 0.95);
+}
+
+.tradeRouteCard:nth-child(3) .tradeRouteAction {
+  color: rgba(170, 150, 255, 0.96);
+}
+
+.topUpCard {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.topUpSummary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.topUpSummary div,
+.topUpConversion,
+.topUpStep {
+  padding: 12px;
+}
+
+.topUpSummary strong,
+.topUpConversion strong {
+  display: block;
+  margin-top: 6px;
+  font-weight: 1100;
+}
+
+.accountPanel--accent {
+  border-color: rgba(160, 255, 210, 0.16);
+}
+
+.accountPanel--locked {
+  border-color: rgba(170, 150, 255, 0.18);
+}
+
+.accessRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.accessRow strong {
+  font-weight: 1100;
+}
+
+.accessRow span {
+  font-size: 12px;
+  font-weight: 1000;
+  opacity: 0.82;
+}
+
+.accessRow--allowed {
+  border-color: rgba(160, 255, 210, 0.16);
+  background: rgba(160, 255, 210, 0.07);
+}
+
+.accessRow--allowed span {
+  color: rgba(160, 255, 210, 0.98);
+  opacity: 1;
+}
+
+.accessRow--locked {
+  border-color: rgba(170, 150, 255, 0.18);
+  background: rgba(120, 90, 255, 0.08);
+}
+
+.accessRow--locked span {
+  color: rgba(170, 150, 255, 0.98);
+  opacity: 1;
+}
+
+@media (max-width: 1180px) {
+  .accountHero,
+  .accountGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .accountStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .tvMain--dashboard {
+    padding: 14px;
+  }
+
+  .accountStats,
+  .subscriptionGrid,
+  .subscriptionMeta,
+  .tradeRouteGrid,
+  .topUpSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .accountPanelHead,
+  .subscriptionTop,
+  .accessRow,
+  .serviceRow,
+  .assetRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .serviceRowRight,
+  .assetRowRight {
+    text-align: left;
+  }
+
+  .accountHeroCopy h1 {
+    font-size: 28px;
+  }
+}

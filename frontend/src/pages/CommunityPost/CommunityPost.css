@@ -1,0 +1,140 @@
+.tvMain--post{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.postPanel{
+  padding: 14px;
+  border-radius: 22px;
+}
+
+.postMeta{
+  margin-top: 10px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 900;
+  opacity: .82;
+  font-size: 12px;
+}
+
+.postPill{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  opacity: .95;
+}
+.postPill--video{
+  border-color: rgba(170,150,255,.22);
+  background: rgba(120,90,255,.10);
+  color: rgba(170,150,255,.98);
+}
+
+.postMetaDot{ opacity: .6; }
+
+.postHero{
+  margin-top: 12px;
+  height: 260px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  overflow:hidden;
+  position: relative;
+  background: #0b1020;
+}
+
+.postHero--dark{ background: radial-gradient(900px 420px at 20% 10%, rgba(120,90,255,.35), transparent 55%), #0b1020; }
+.postHero--light{ background: radial-gradient(900px 420px at 20% 10%, rgba(120,200,255,.30), transparent 55%), #0c1222; }
+.postHero--green{ background: radial-gradient(900px 420px at 20% 10%, rgba(160,255,210,.25), transparent 55%), #09121a; }
+.postHero--purple{ background: radial-gradient(900px 420px at 20% 10%, rgba(177,60,255,.28), transparent 55%), #0a0d1a; }
+
+.postHeroOverlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.06), rgba(0,0,0,.35));
+}
+
+.postHeroLabel{
+  position:absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+  font-weight: 1100;
+  opacity: .95;
+}
+
+.postExcerpt{
+  margin: 12px 0 0;
+  font-weight: 400;
+  opacity: .78;
+  line-height: 1.45;
+}
+
+.postTags{
+  margin-top: 10px;
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.postTag{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 12px;
+  opacity: .9;
+}
+
+.postDivider{
+  height: 1px;
+  background: rgba(255,255,255,.10);
+  margin: 14px 0;
+}
+
+.postBody{
+  display:grid;
+  gap: 10px;
+}
+
+.postText{
+  margin: 0;
+  font-weight: 400;
+  opacity: .82;
+  line-height: 1.55;
+}
+
+.postActions{
+  margin-top: 14px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.postBack{
+  text-decoration:none;
+  color: rgba(160,255,210,.95);
+  font-weight: 1100;
+}
+
+.postGhost{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 1100;
+  cursor:pointer;
+  transition: .18s ease;
+}
+.postGhost:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }

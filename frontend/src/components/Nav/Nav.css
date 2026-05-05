@@ -1,0 +1,172 @@
+/* brand container */
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* logo */
+.brand-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  
+  user-select: none;
+  pointer-events: none;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  filter: drop-shadow(0 0 8px rgba(120, 90, 255, 0.35));
+  filter: invert(1);
+}
+
+/* hover micro-interaction */
+.brand:hover .brand-logo {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 16px rgba(120, 90, 255, 0.6));
+  filter: invert(1);
+
+}
+
+/* optional shrink on scroll */
+.nav.scrolled .brand-logo {
+  height: 22px;
+}
+
+
+/* ================= DRAWER (glass / dark / your style) ================= */
+
+.drawer-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+  z-index: 80;
+  border: none;
+}
+
+.drawer-overlay.open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: min(360px, 86vw);
+  transform: translateX(-102%);
+  transition: transform .22s ease;
+  z-index: 90;
+
+  border-right: 1px solid rgba(255,255,255,.12);
+  background: rgba(6,8,16,.86);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer.open{
+  transform: translateX(0);
+}
+
+.drawer-top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.drawer-title{
+  font-weight: 1100;
+  opacity: .92;
+  letter-spacing: .01em;
+}
+
+.drawer-close{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.drawer-close:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.drawer-links{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.drawer-links a {
+    padding: 14px 0px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(237,235,255,.86);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.drawer-links a:hover{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.10);
+  color: rgba(237,235,255,.98);
+}
+
+.drawer-links a.active{
+  background: rgba(120,90,255,.10);
+  border-color: rgba(170,150,255,.20);
+  color: rgba(170,150,255,.98);
+}
+
+.drawer-foot{
+  margin-top: auto;
+  display:grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.drawer-cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 1100;
+
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(237,235,255,.92);
+  transition: .18s ease;
+}
+
+.drawer-cta:hover{
+  background: rgba(255,255,255,.10);
+  transform: translateY(-1px);
+}
+
+.drawer-cta.solid{
+  border-color: rgba(160,255,210,.22);
+  background: rgba(160,255,210,.10);
+  color: rgba(160,255,210,.98);
+}
+

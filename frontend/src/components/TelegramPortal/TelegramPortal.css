@@ -1,0 +1,161 @@
+.tgPortal{
+  position: fixed;
+  z-index: 72;
+  text-decoration: none;
+  color: #f5f7ff;
+}
+
+.tgPortal{
+  right: 22px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background:
+    linear-gradient(135deg, rgba(10,14,30,.94), rgba(9,24,56,.86)),
+    radial-gradient(circle at 25% 15%, rgba(255,215,92,.28), transparent 45%);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter: blur(10px) saturate(120%);
+  overflow: hidden;
+}
+
+.tgPortalGlow{
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 40% 40%, rgba(255,223,111,.3), transparent 34%),
+    radial-gradient(circle at 70% 70%, rgba(45,187,255,.24), transparent 32%);
+  opacity: .82;
+  pointer-events: none;
+}
+
+.tgPortalCoin{
+  position: relative;
+  top: 0px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, #fff0a3 0%, #f9bf2b 48%, #d88a00 100%);
+  box-shadow:
+    0 10px 18px rgba(0,0,0,.28),
+    inset 0 2px 0 rgba(255,255,255,.45),
+    inset 0 -4px 10px rgba(115,67,0,.36);
+  flex: 0 0 auto;
+}
+
+.tgPortalCoin::before{
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.34);
+}
+
+.tgPortalCoinFace{
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, #66d1ff, #1183d1 70%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.36),
+    0 4px 8px rgba(1,34,70,.26);
+}
+
+.tgPortalCoinFace svg,
+.tgPortalBeacon svg{
+  width: 22px;
+  height: 22px;
+}
+
+.tgPortalText{
+  position: relative;
+  display: grid;
+  gap: 3px;
+}
+
+.tgPortalText strong{
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 1000;
+  letter-spacing: .01em;
+}
+
+.tgPortalText small{
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 300;
+  color: rgba(245,247,255,.76);
+}
+
+
+
+
+
+.tgPortal::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.24) 34%, transparent 52%);
+  transform: translateX(-120%);
+  animation: tgPortalSweep 7.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes tgPortalSweep {
+  100%{
+    transform: translateX(140%);
+  }
+}
+
+@media (max-width: 920px){
+  .tgPortalBeacon{
+    display: none;
+  }
+}
+
+@media (max-width: 640px){
+  .tgPortal{
+    right: 14px;
+    bottom: 16px;
+    gap: 10px;
+    padding: 12px 14px 12px 12px;
+  }
+
+  .tgPortalCoin{
+    width: 50px;
+    height: 50px;
+  }
+
+  .tgPortalCoinFace{
+    width: 34px;
+    height: 34px;
+  }
+
+  .tgPortalText strong{
+    font-size: 13px;
+  }
+
+  .tgPortalText small{
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tgPortal::after{
+    animation: none;
+  }
+}

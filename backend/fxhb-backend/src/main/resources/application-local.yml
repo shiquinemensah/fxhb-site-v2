@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:fxhb_local;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+app:
+  demo:
+    enabled: true
+  security:
+    allowed-origins: http://localhost:5173
+  wallet:
+    exchange:
+      maxUsdEquivalent: 25000
+  market:
+    fx-rates:
+      ngn-usd: 0.00062
+      eur-usd: 1.09
+  crypto:
+    secret: "local-dev-crypto-secret-change-before-production"
+  binance:
+    base-url: "https://api.binance.com"
+  jwt:
+    secret: "local-dev-jwt-secret-at-least-sixty-four-characters-for-testing"
+    accessTtlMinutes: 30
+  cookie:
+    name: "fxhb_auth"
+    secure: false
+    sameSite: "Lax"
